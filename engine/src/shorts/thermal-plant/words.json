@@ -1,0 +1,737 @@
+[
+ {
+  "text": "If",
+  "startMs": 160,
+  "endMs": 280
+ },
+ {
+  "text": "you",
+  "startMs": 280,
+  "endMs": 480
+ },
+ {
+  "text": "want",
+  "startMs": 480,
+  "endMs": 740
+ },
+ {
+  "text": "light",
+  "startMs": 740,
+  "endMs": 940
+ },
+ {
+  "text": "in",
+  "startMs": 940,
+  "endMs": 1060
+ },
+ {
+  "text": "your",
+  "startMs": 1060,
+  "endMs": 1400
+ },
+ {
+  "text": "village,",
+  "startMs": 1400,
+  "endMs": 1880
+ },
+ {
+  "text": "you",
+  "startMs": 1960,
+  "endMs": 2100
+ },
+ {
+  "text": "could",
+  "startMs": 2100,
+  "endMs": 2280
+ },
+ {
+  "text": "just",
+  "startMs": 2280,
+  "endMs": 2560
+ },
+ {
+  "text": "burn",
+  "startMs": 2560,
+  "endMs": 2880
+ },
+ {
+  "text": "coal",
+  "startMs": 2880,
+  "endMs": 3100
+ },
+ {
+  "text": "in",
+  "startMs": 3100,
+  "endMs": 3200
+ },
+ {
+  "text": "a",
+  "startMs": 3200,
+  "endMs": 3500
+ },
+ {
+  "text": "pile.",
+  "startMs": 3500,
+  "endMs": 4120
+ },
+ {
+  "text": "But",
+  "startMs": 4340,
+  "endMs": 4460
+ },
+ {
+  "text": "the",
+  "startMs": 4460,
+  "endMs": 4700
+ },
+ {
+  "text": "heat",
+  "startMs": 4700,
+  "endMs": 4960
+ },
+ {
+  "text": "just",
+  "startMs": 4960,
+  "endMs": 5320
+ },
+ {
+  "text": "floats",
+  "startMs": 5320,
+  "endMs": 5680
+ },
+ {
+  "text": "away",
+  "startMs": 5680,
+  "endMs": 5940
+ },
+ {
+  "text": "into",
+  "startMs": 5940,
+  "endMs": 6120
+ },
+ {
+  "text": "the",
+  "startMs": 6120,
+  "endMs": 6480
+ },
+ {
+  "text": "sky.",
+  "startMs": 6480,
+  "endMs": 7440
+ },
+ {
+  "text": "So",
+  "startMs": 7680,
+  "endMs": 7840
+ },
+ {
+  "text": "you",
+  "startMs": 7840,
+  "endMs": 7980
+ },
+ {
+  "text": "put",
+  "startMs": 7980,
+  "endMs": 8100
+ },
+ {
+  "text": "a",
+  "startMs": 8100,
+  "endMs": 8260
+ },
+ {
+  "text": "pot",
+  "startMs": 8260,
+  "endMs": 8380
+ },
+ {
+  "text": "of",
+  "startMs": 8380,
+  "endMs": 8660
+ },
+ {
+  "text": "water",
+  "startMs": 8660,
+  "endMs": 8960
+ },
+ {
+  "text": "over",
+  "startMs": 8960,
+  "endMs": 9100
+ },
+ {
+  "text": "the",
+  "startMs": 9100,
+  "endMs": 9460
+ },
+ {
+  "text": "fire.",
+  "startMs": 9460,
+  "endMs": 10020
+ },
+ {
+  "text": "Now",
+  "startMs": 10280,
+  "endMs": 10480
+ },
+ {
+  "text": "the",
+  "startMs": 10480,
+  "endMs": 10780
+ },
+ {
+  "text": "water",
+  "startMs": 10780,
+  "endMs": 11100
+ },
+ {
+  "text": "boils",
+  "startMs": 11100,
+  "endMs": 11480
+ },
+ {
+  "text": "into",
+  "startMs": 11480,
+  "endMs": 11920
+ },
+ {
+  "text": "steam.",
+  "startMs": 11920,
+  "endMs": 12560
+ },
+ {
+  "text": "But",
+  "startMs": 12720,
+  "endMs": 12860
+ },
+ {
+  "text": "the",
+  "startMs": 12860,
+  "endMs": 13180
+ },
+ {
+  "text": "steam",
+  "startMs": 13180,
+  "endMs": 13500
+ },
+ {
+  "text": "just",
+  "startMs": 13500,
+  "endMs": 13740
+ },
+ {
+  "text": "puffs",
+  "startMs": 13740,
+  "endMs": 14120
+ },
+ {
+  "text": "out",
+  "startMs": 14120,
+  "endMs": 14300
+ },
+ {
+  "text": "and",
+  "startMs": 14300,
+  "endMs": 14460
+ },
+ {
+  "text": "does",
+  "startMs": 14460,
+  "endMs": 14840
+ },
+ {
+  "text": "nothing.",
+  "startMs": 14840,
+  "endMs": 15520
+ },
+ {
+  "text": "So",
+  "startMs": 15680,
+  "endMs": 15880
+ },
+ {
+  "text": "you",
+  "startMs": 15880,
+  "endMs": 16120
+ },
+ {
+  "text": "seal",
+  "startMs": 16120,
+  "endMs": 16300
+ },
+ {
+  "text": "the",
+  "startMs": 16300,
+  "endMs": 16560
+ },
+ {
+  "text": "pot",
+  "startMs": 16560,
+  "endMs": 16800
+ },
+ {
+  "text": "and",
+  "startMs": 16800,
+  "endMs": 17000
+ },
+ {
+  "text": "add",
+  "startMs": 17000,
+  "endMs": 17120
+ },
+ {
+  "text": "a",
+  "startMs": 17120,
+  "endMs": 17360
+ },
+ {
+  "text": "pipe.",
+  "startMs": 17360,
+  "endMs": 18000
+ },
+ {
+  "text": "Now",
+  "startMs": 18220,
+  "endMs": 18400
+ },
+ {
+  "text": "the",
+  "startMs": 18400,
+  "endMs": 18740
+ },
+ {
+  "text": "steam",
+  "startMs": 18740,
+  "endMs": 19120
+ },
+ {
+  "text": "rushes",
+  "startMs": 19120,
+  "endMs": 19500
+ },
+ {
+  "text": "out,",
+  "startMs": 19500,
+  "endMs": 19700
+ },
+ {
+  "text": "hard",
+  "startMs": 20000,
+  "endMs": 20220
+ },
+ {
+  "text": "enough",
+  "startMs": 20220,
+  "endMs": 20420
+ },
+ {
+  "text": "to",
+  "startMs": 20420,
+  "endMs": 20600
+ },
+ {
+  "text": "spin",
+  "startMs": 20600,
+  "endMs": 20740
+ },
+ {
+  "text": "a",
+  "startMs": 20740,
+  "endMs": 21000
+ },
+ {
+  "text": "fan.",
+  "startMs": 21000,
+  "endMs": 21760
+ },
+ {
+  "text": "So",
+  "startMs": 22020,
+  "endMs": 22240
+ },
+ {
+  "text": "you",
+  "startMs": 22240,
+  "endMs": 22400
+ },
+ {
+  "text": "put",
+  "startMs": 22400,
+  "endMs": 22540
+ },
+ {
+  "text": "a",
+  "startMs": 22540,
+  "endMs": 22720
+ },
+ {
+  "text": "wheel",
+  "startMs": 22720,
+  "endMs": 23000
+ },
+ {
+  "text": "with",
+  "startMs": 23000,
+  "endMs": 23380
+ },
+ {
+  "text": "blades",
+  "startMs": 23380,
+  "endMs": 23600
+ },
+ {
+  "text": "in",
+  "startMs": 23600,
+  "endMs": 23740
+ },
+ {
+  "text": "its",
+  "startMs": 23740,
+  "endMs": 24100
+ },
+ {
+  "text": "path.",
+  "startMs": 24100,
+  "endMs": 24680
+ },
+ {
+  "text": "This",
+  "startMs": 24920,
+  "endMs": 25140
+ },
+ {
+  "text": "is",
+  "startMs": 25140,
+  "endMs": 25420
+ },
+ {
+  "text": "called",
+  "startMs": 25420,
+  "endMs": 25620
+ },
+ {
+  "text": "a",
+  "startMs": 25620,
+  "endMs": 26060
+ },
+ {
+  "text": "turbine.",
+  "startMs": 26060,
+  "endMs": 26840
+ },
+ {
+  "text": "But",
+  "startMs": 27020,
+  "endMs": 27120
+ },
+ {
+  "text": "a",
+  "startMs": 27120,
+  "endMs": 27460
+ },
+ {
+  "text": "spinning",
+  "startMs": 27460,
+  "endMs": 27780
+ },
+ {
+  "text": "wheel",
+  "startMs": 27780,
+  "endMs": 28120
+ },
+ {
+  "text": "isn't",
+  "startMs": 28120,
+  "endMs": 28480
+ },
+ {
+  "text": "light,",
+  "startMs": 28480,
+  "endMs": 28940
+ },
+ {
+  "text": "so",
+  "startMs": 29260,
+  "endMs": 29440
+ },
+ {
+  "text": "you",
+  "startMs": 29440,
+  "endMs": 29680
+ },
+ {
+  "text": "join",
+  "startMs": 29680,
+  "endMs": 29860
+ },
+ {
+  "text": "it",
+  "startMs": 29860,
+  "endMs": 30000
+ },
+ {
+  "text": "to",
+  "startMs": 30000,
+  "endMs": 30140
+ },
+ {
+  "text": "a",
+  "startMs": 30140,
+  "endMs": 30520
+ },
+ {
+  "text": "magnet",
+  "startMs": 30520,
+  "endMs": 31020
+ },
+ {
+  "text": "inside",
+  "startMs": 31020,
+  "endMs": 31380
+ },
+ {
+  "text": "coils",
+  "startMs": 31380,
+  "endMs": 31660
+ },
+ {
+  "text": "of",
+  "startMs": 31660,
+  "endMs": 32000
+ },
+ {
+  "text": "wire.",
+  "startMs": 32000,
+  "endMs": 32740
+ },
+ {
+  "text": "Now",
+  "startMs": 33000,
+  "endMs": 33280
+ },
+ {
+  "text": "it",
+  "startMs": 33280,
+  "endMs": 33520
+ },
+ {
+  "text": "makes",
+  "startMs": 33520,
+  "endMs": 34060
+ },
+ {
+  "text": "electricity.",
+  "startMs": 34060,
+  "endMs": 34640
+ },
+ {
+  "text": "That's",
+  "startMs": 34900,
+  "endMs": 35160
+ },
+ {
+  "text": "the",
+  "startMs": 35160,
+  "endMs": 35560
+ },
+ {
+  "text": "generator.",
+  "startMs": 35560,
+  "endMs": 36220
+ },
+ {
+  "text": "But",
+  "startMs": 36420,
+  "endMs": 36680
+ },
+ {
+  "text": "soon",
+  "startMs": 36680,
+  "endMs": 36880
+ },
+ {
+  "text": "the",
+  "startMs": 36880,
+  "endMs": 37120
+ },
+ {
+  "text": "pot",
+  "startMs": 37120,
+  "endMs": 37420
+ },
+ {
+  "text": "runs",
+  "startMs": 37420,
+  "endMs": 37780
+ },
+ {
+  "text": "dry,",
+  "startMs": 37780,
+  "endMs": 38260
+ },
+ {
+  "text": "so",
+  "startMs": 38440,
+  "endMs": 38620
+ },
+ {
+  "text": "you",
+  "startMs": 38620,
+  "endMs": 38900
+ },
+ {
+  "text": "cool",
+  "startMs": 38900,
+  "endMs": 39040
+ },
+ {
+  "text": "the",
+  "startMs": 39120,
+  "endMs": 39160
+ },
+ {
+  "text": "used",
+  "startMs": 39480,
+  "endMs": 39940
+ },
+ {
+  "text": "steam",
+  "startMs": 39940,
+  "endMs": 40260
+ },
+ {
+  "text": "back",
+  "startMs": 40260,
+  "endMs": 40480
+ },
+ {
+  "text": "into",
+  "startMs": 40480,
+  "endMs": 40780
+ },
+ {
+  "text": "water",
+  "startMs": 40780,
+  "endMs": 41320
+ },
+ {
+  "text": "and",
+  "startMs": 41320,
+  "endMs": 41560
+ },
+ {
+  "text": "pump",
+  "startMs": 41560,
+  "endMs": 41720
+ },
+ {
+  "text": "it",
+  "startMs": 41720,
+  "endMs": 41860
+ },
+ {
+  "text": "in",
+  "startMs": 41860,
+  "endMs": 42140
+ },
+ {
+  "text": "again.",
+  "startMs": 42140,
+  "endMs": 42880
+ },
+ {
+  "text": "Then",
+  "startMs": 43040,
+  "endMs": 43220
+ },
+ {
+  "text": "you",
+  "startMs": 43220,
+  "endMs": 43500
+ },
+ {
+  "text": "stretch",
+  "startMs": 43500,
+  "endMs": 43980
+ },
+ {
+  "text": "wires",
+  "startMs": 43980,
+  "endMs": 44280
+ },
+ {
+  "text": "to",
+  "startMs": 44280,
+  "endMs": 44620
+ },
+ {
+  "text": "every",
+  "startMs": 44620,
+  "endMs": 45040
+ },
+ {
+  "text": "house",
+  "startMs": 45040,
+  "endMs": 45280
+ },
+ {
+  "text": "And",
+  "startMs": 45840,
+  "endMs": 45960
+ },
+ {
+  "text": "the",
+  "startMs": 45960,
+  "endMs": 46160
+ },
+ {
+  "text": "lights",
+  "startMs": 46160,
+  "endMs": 46460
+ },
+ {
+  "text": "come",
+  "startMs": 46460,
+  "endMs": 46780
+ },
+ {
+  "text": "on.",
+  "startMs": 46780,
+  "endMs": 47340
+ },
+ {
+  "text": "You",
+  "startMs": 47460,
+  "endMs": 47660
+ },
+ {
+  "text": "just",
+  "startMs": 47660,
+  "endMs": 47860
+ },
+ {
+  "text": "built",
+  "startMs": 47860,
+  "endMs": 48060
+ },
+ {
+  "text": "a",
+  "startMs": 48060,
+  "endMs": 48360
+ },
+ {
+  "text": "thermal",
+  "startMs": 48360,
+  "endMs": 48700
+ },
+ {
+  "text": "power",
+  "startMs": 48700,
+  "endMs": 49140
+ },
+ {
+  "text": "plant.",
+  "startMs": 49140,
+  "endMs": 49480
+ }
+]

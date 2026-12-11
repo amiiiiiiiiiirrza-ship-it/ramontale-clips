@@ -1,0 +1,857 @@
+[
+ {
+  "text": "If",
+  "startMs": 180,
+  "endMs": 320
+ },
+ {
+  "text": "you",
+  "startMs": 320,
+  "endMs": 480
+ },
+ {
+  "text": "want",
+  "startMs": 480,
+  "endMs": 640
+ },
+ {
+  "text": "a",
+  "startMs": 640,
+  "endMs": 760
+ },
+ {
+  "text": "ship",
+  "startMs": 760,
+  "endMs": 940
+ },
+ {
+  "text": "to",
+  "startMs": 940,
+  "endMs": 1160
+ },
+ {
+  "text": "climb",
+  "startMs": 1160,
+  "endMs": 1320
+ },
+ {
+  "text": "a",
+  "startMs": 1320,
+  "endMs": 1540
+ },
+ {
+  "text": "hill,",
+  "startMs": 1540,
+  "endMs": 1980
+ },
+ {
+  "text": "you",
+  "startMs": 2020,
+  "endMs": 2160
+ },
+ {
+  "text": "could",
+  "startMs": 2160,
+  "endMs": 2360
+ },
+ {
+  "text": "just",
+  "startMs": 2360,
+  "endMs": 2700
+ },
+ {
+  "text": "drag",
+  "startMs": 2700,
+  "endMs": 2820
+ },
+ {
+  "text": "it",
+  "startMs": 2820,
+  "endMs": 2940
+ },
+ {
+  "text": "up",
+  "startMs": 2940,
+  "endMs": 3100
+ },
+ {
+  "text": "the",
+  "startMs": 3100,
+  "endMs": 3400
+ },
+ {
+  "text": "slope.",
+  "startMs": 3400,
+  "endMs": 4000
+ },
+ {
+  "text": "But",
+  "startMs": 4220,
+  "endMs": 4360
+ },
+ {
+  "text": "the",
+  "startMs": 4360,
+  "endMs": 4640
+ },
+ {
+  "text": "hull",
+  "startMs": 4640,
+  "endMs": 5100
+ },
+ {
+  "text": "cracks",
+  "startMs": 5100,
+  "endMs": 5320
+ },
+ {
+  "text": "on",
+  "startMs": 5320,
+  "endMs": 5440
+ },
+ {
+  "text": "the",
+  "startMs": 5440,
+  "endMs": 5780
+ },
+ {
+  "text": "rocks.",
+  "startMs": 5780,
+  "endMs": 6480
+ },
+ {
+  "text": "So",
+  "startMs": 6700,
+  "endMs": 6860
+ },
+ {
+  "text": "you",
+  "startMs": 6860,
+  "endMs": 7000
+ },
+ {
+  "text": "dig",
+  "startMs": 7000,
+  "endMs": 7160
+ },
+ {
+  "text": "a",
+  "startMs": 7160,
+  "endMs": 7420
+ },
+ {
+  "text": "canal",
+  "startMs": 7420,
+  "endMs": 7920
+ },
+ {
+  "text": "instead.",
+  "startMs": 7920,
+  "endMs": 8520
+ },
+ {
+  "text": "Now",
+  "startMs": 8800,
+  "endMs": 9020
+ },
+ {
+  "text": "the",
+  "startMs": 9020,
+  "endMs": 9200
+ },
+ {
+  "text": "ship",
+  "startMs": 9200,
+  "endMs": 9560
+ },
+ {
+  "text": "floats.",
+  "startMs": 9560,
+  "endMs": 10200
+ },
+ {
+  "text": "But",
+  "startMs": 10380,
+  "endMs": 10500
+ },
+ {
+  "text": "the",
+  "startMs": 10500,
+  "endMs": 10720
+ },
+ {
+  "text": "river",
+  "startMs": 10720,
+  "endMs": 11080
+ },
+ {
+  "text": "ahead",
+  "startMs": 11080,
+  "endMs": 11340
+ },
+ {
+  "text": "is",
+  "startMs": 11340,
+  "endMs": 11640
+ },
+ {
+  "text": "10",
+  "startMs": 11640,
+  "endMs": 11880
+ },
+ {
+  "text": "meters",
+  "startMs": 11880,
+  "endMs": 12360
+ },
+ {
+  "text": "higher.",
+  "startMs": 12360,
+  "endMs": 12940
+ },
+ {
+  "text": "So",
+  "startMs": 13120,
+  "endMs": 13280
+ },
+ {
+  "text": "you",
+  "startMs": 13280,
+  "endMs": 13440
+ },
+ {
+  "text": "build",
+  "startMs": 13440,
+  "endMs": 13600
+ },
+ {
+  "text": "a",
+  "startMs": 13600,
+  "endMs": 13920
+ },
+ {
+  "text": "stone",
+  "startMs": 13920,
+  "endMs": 14280
+ },
+ {
+  "text": "box",
+  "startMs": 14280,
+  "endMs": 14620
+ },
+ {
+  "text": "across",
+  "startMs": 14620,
+  "endMs": 14900
+ },
+ {
+  "text": "the",
+  "startMs": 14900,
+  "endMs": 15280
+ },
+ {
+  "text": "canal",
+  "startMs": 15280,
+  "endMs": 15700
+ },
+ {
+  "text": "with",
+  "startMs": 15700,
+  "endMs": 15840
+ },
+ {
+  "text": "a",
+  "startMs": 15840,
+  "endMs": 16060
+ },
+ {
+  "text": "gate",
+  "startMs": 16060,
+  "endMs": 16240
+ },
+ {
+  "text": "at",
+  "startMs": 16240,
+  "endMs": 16420
+ },
+ {
+  "text": "each",
+  "startMs": 16420,
+  "endMs": 16780
+ },
+ {
+  "text": "end.",
+  "startMs": 16780,
+  "endMs": 17400
+ },
+ {
+  "text": "The",
+  "startMs": 17600,
+  "endMs": 17800
+ },
+ {
+  "text": "ship",
+  "startMs": 17800,
+  "endMs": 18080
+ },
+ {
+  "text": "sails",
+  "startMs": 18080,
+  "endMs": 18500
+ },
+ {
+  "text": "in,",
+  "startMs": 18500,
+  "endMs": 18680
+ },
+ {
+  "text": "and",
+  "startMs": 18940,
+  "endMs": 19060
+ },
+ {
+  "text": "you",
+  "startMs": 19060,
+  "endMs": 19300
+ },
+ {
+  "text": "close",
+  "startMs": 19300,
+  "endMs": 19540
+ },
+ {
+  "text": "the",
+  "startMs": 19540,
+  "endMs": 19700
+ },
+ {
+  "text": "gate",
+  "startMs": 19700,
+  "endMs": 20040
+ },
+ {
+  "text": "behind",
+  "startMs": 20040,
+  "endMs": 20340
+ },
+ {
+  "text": "it.",
+  "startMs": 20340,
+  "endMs": 20960
+ },
+ {
+  "text": "Now",
+  "startMs": 21240,
+  "endMs": 21440
+ },
+ {
+  "text": "you",
+  "startMs": 21440,
+  "endMs": 21600
+ },
+ {
+  "text": "need",
+  "startMs": 21600,
+  "endMs": 21780
+ },
+ {
+  "text": "to",
+  "startMs": 21780,
+  "endMs": 21940
+ },
+ {
+  "text": "lift",
+  "startMs": 21940,
+  "endMs": 22120
+ },
+ {
+  "text": "the",
+  "startMs": 22120,
+  "endMs": 22440
+ },
+ {
+  "text": "water.",
+  "startMs": 22440,
+  "endMs": 23040
+ },
+ {
+  "text": "So",
+  "startMs": 23240,
+  "endMs": 23380
+ },
+ {
+  "text": "you",
+  "startMs": 23380,
+  "endMs": 23640
+ },
+ {
+  "text": "open",
+  "startMs": 23640,
+  "endMs": 23800
+ },
+ {
+  "text": "a",
+  "startMs": 23800,
+  "endMs": 24080
+ },
+ {
+  "text": "small",
+  "startMs": 24080,
+  "endMs": 24460
+ },
+ {
+  "text": "valve",
+  "startMs": 24460,
+  "endMs": 24660
+ },
+ {
+  "text": "in",
+  "startMs": 24660,
+  "endMs": 24780
+ },
+ {
+  "text": "the",
+  "startMs": 24780,
+  "endMs": 25000
+ },
+ {
+  "text": "top",
+  "startMs": 25020,
+  "endMs": 25320
+ },
+ {
+  "text": "gate.",
+  "startMs": 25320,
+  "endMs": 25920
+ },
+ {
+  "text": "Water",
+  "startMs": 26280,
+  "endMs": 26620
+ },
+ {
+  "text": "pours",
+  "startMs": 26620,
+  "endMs": 26980
+ },
+ {
+  "text": "in",
+  "startMs": 26980,
+  "endMs": 27200
+ },
+ {
+  "text": "from",
+  "startMs": 27200,
+  "endMs": 27360
+ },
+ {
+  "text": "the",
+  "startMs": 27360,
+  "endMs": 27580
+ },
+ {
+  "text": "high",
+  "startMs": 27580,
+  "endMs": 27860
+ },
+ {
+  "text": "river",
+  "startMs": 27860,
+  "endMs": 28100
+ },
+ {
+  "text": "and",
+  "startMs": 28100,
+  "endMs": 28240
+ },
+ {
+  "text": "the",
+  "startMs": 28240,
+  "endMs": 28540
+ },
+ {
+  "text": "box",
+  "startMs": 28540,
+  "endMs": 28860
+ },
+ {
+  "text": "fills.",
+  "startMs": 28860,
+  "endMs": 29000
+ },
+ {
+  "text": "The",
+  "startMs": 29820,
+  "endMs": 30020
+ },
+ {
+  "text": "ship",
+  "startMs": 30020,
+  "endMs": 30480
+ },
+ {
+  "text": "rises",
+  "startMs": 30480,
+  "endMs": 30740
+ },
+ {
+  "text": "with",
+  "startMs": 30740,
+  "endMs": 30920
+ },
+ {
+  "text": "it",
+  "startMs": 30920,
+  "endMs": 31200
+ },
+ {
+  "text": "all",
+  "startMs": 31200,
+  "endMs": 31360
+ },
+ {
+  "text": "the",
+  "startMs": 31360,
+  "endMs": 31540
+ },
+ {
+  "text": "way",
+  "startMs": 31540,
+  "endMs": 31800
+ },
+ {
+  "text": "up.",
+  "startMs": 31800,
+  "endMs": 32260
+ },
+ {
+  "text": "No",
+  "startMs": 32400,
+  "endMs": 32680
+ },
+ {
+  "text": "pump,",
+  "startMs": 32680,
+  "endMs": 33120
+ },
+ {
+  "text": "no",
+  "startMs": 33240,
+  "endMs": 33640
+ },
+ {
+  "text": "engine,",
+  "startMs": 33640,
+  "endMs": 34080
+ },
+ {
+  "text": "just",
+  "startMs": 34260,
+  "endMs": 34680
+ },
+ {
+  "text": "gravity",
+  "startMs": 34680,
+  "endMs": 35000
+ },
+ {
+  "text": "doing",
+  "startMs": 35080,
+  "endMs": 35300
+ },
+ {
+  "text": "the",
+  "startMs": 35300,
+  "endMs": 35560
+ },
+ {
+  "text": "lifting.",
+  "startMs": 35560,
+  "endMs": 36440
+ },
+ {
+  "text": "But",
+  "startMs": 36700,
+  "endMs": 36860
+ },
+ {
+  "text": "here's",
+  "startMs": 36860,
+  "endMs": 37080
+ },
+ {
+  "text": "the",
+  "startMs": 37080,
+  "endMs": 37400
+ },
+ {
+  "text": "catch.",
+  "startMs": 37400,
+  "endMs": 37860
+ },
+ {
+  "text": "The",
+  "startMs": 38080,
+  "endMs": 38340
+ },
+ {
+  "text": "top",
+  "startMs": 38340,
+  "endMs": 38580
+ },
+ {
+  "text": "gate",
+  "startMs": 38580,
+  "endMs": 38840
+ },
+ {
+  "text": "won't",
+  "startMs": 38840,
+  "endMs": 39240
+ },
+ {
+  "text": "open",
+  "startMs": 39240,
+  "endMs": 39460
+ },
+ {
+  "text": "while",
+  "startMs": 39460,
+  "endMs": 39600
+ },
+ {
+  "text": "the",
+  "startMs": 39600,
+  "endMs": 39900
+ },
+ {
+  "text": "water",
+  "startMs": 39900,
+  "endMs": 40180
+ },
+ {
+  "text": "pushes",
+  "startMs": 40180,
+  "endMs": 40480
+ },
+ {
+  "text": "on",
+  "startMs": 40480,
+  "endMs": 40700
+ },
+ {
+  "text": "it,",
+  "startMs": 40700,
+  "endMs": 40980
+ },
+ {
+  "text": "so",
+  "startMs": 41160,
+  "endMs": 41320
+ },
+ {
+  "text": "you",
+  "startMs": 41320,
+  "endMs": 41520
+ },
+ {
+  "text": "wait",
+  "startMs": 41520,
+  "endMs": 41800
+ },
+ {
+  "text": "until",
+  "startMs": 41800,
+  "endMs": 42060
+ },
+ {
+  "text": "both",
+  "startMs": 42060,
+  "endMs": 42420
+ },
+ {
+  "text": "sides",
+  "startMs": 42420,
+  "endMs": 42660
+ },
+ {
+  "text": "are",
+  "startMs": 42660,
+  "endMs": 42900
+ },
+ {
+  "text": "level.",
+  "startMs": 42900,
+  "endMs": 43000
+ },
+ {
+  "text": "Then",
+  "startMs": 43720,
+  "endMs": 44020
+ },
+ {
+  "text": "one",
+  "startMs": 44020,
+  "endMs": 44340
+ },
+ {
+  "text": "person",
+  "startMs": 44340,
+  "endMs": 44620
+ },
+ {
+  "text": "can",
+  "startMs": 44620,
+  "endMs": 44960
+ },
+ {
+  "text": "swing",
+  "startMs": 44960,
+  "endMs": 45100
+ },
+ {
+  "text": "it",
+  "startMs": 45100,
+  "endMs": 45320
+ },
+ {
+  "text": "open",
+  "startMs": 45320,
+  "endMs": 45360
+ },
+ {
+  "text": "by",
+  "startMs": 45580,
+  "endMs": 45920
+ },
+ {
+  "text": "hand.",
+  "startMs": 45920,
+  "endMs": 46480
+ },
+ {
+  "text": "The",
+  "startMs": 46580,
+  "endMs": 46780
+ },
+ {
+  "text": "ship",
+  "startMs": 46780,
+  "endMs": 47040
+ },
+ {
+  "text": "sails",
+  "startMs": 47040,
+  "endMs": 47440
+ },
+ {
+  "text": "out",
+  "startMs": 47440,
+  "endMs": 48100
+ },
+ {
+  "text": "10",
+  "startMs": 48100,
+  "endMs": 48380
+ },
+ {
+  "text": "meters",
+  "startMs": 48380,
+  "endMs": 48760
+ },
+ {
+  "text": "higher",
+  "startMs": 48760,
+  "endMs": 49040
+ },
+ {
+  "text": "than",
+  "startMs": 49040,
+  "endMs": 49160
+ },
+ {
+  "text": "it",
+  "startMs": 49160,
+  "endMs": 49520
+ },
+ {
+  "text": "started.",
+  "startMs": 49520,
+  "endMs": 50500
+ },
+ {
+  "text": "Wanna",
+  "startMs": 50620,
+  "endMs": 50780
+ },
+ {
+  "text": "go",
+  "startMs": 50780,
+  "endMs": 50980
+ },
+ {
+  "text": "back",
+  "startMs": 50980,
+  "endMs": 51300
+ },
+ {
+  "text": "down?",
+  "startMs": 51300,
+  "endMs": 51780
+ },
+ {
+  "text": "Just",
+  "startMs": 51960,
+  "endMs": 52120
+ },
+ {
+  "text": "let",
+  "startMs": 52120,
+  "endMs": 52240
+ },
+ {
+  "text": "the",
+  "startMs": 52240,
+  "endMs": 52440
+ },
+ {
+  "text": "water",
+  "startMs": 52440,
+  "endMs": 52780
+ },
+ {
+  "text": "out.",
+  "startMs": 52780,
+  "endMs": 53500
+ },
+ {
+  "text": "You",
+  "startMs": 53780,
+  "endMs": 54040
+ },
+ {
+  "text": "just",
+  "startMs": 54040,
+  "endMs": 54260
+ },
+ {
+  "text": "built",
+  "startMs": 54260,
+  "endMs": 54440
+ },
+ {
+  "text": "a",
+  "startMs": 54440,
+  "endMs": 54720
+ },
+ {
+  "text": "canal",
+  "startMs": 54720,
+  "endMs": 55120
+ },
+ {
+  "text": "lock.",
+  "startMs": 55120,
+  "endMs": 55280
+ }
+]

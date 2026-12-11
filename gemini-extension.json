@@ -1,0 +1,19 @@
+{
+  "name": "ramontale-clips",
+  "displayName": "RamonTale-Clips",
+  "version": "0.1.0",
+  "author": "RamonTale",
+  "creator": "RamonTale",
+  "contextFileName": "GEMINI.md",
+  "description": "Make vertical 9:16 3D explainer shorts end to end in Gemini (CLI & Web), in normal toon 3D or semi-realistic PBR style: topics, script, your own voice file, word timing, a 3D world drawn in code with Remotion & Three.js, captions, render and self-check. Created by RamonTale.",
+  "keywords": [
+    "video",
+    "shorts",
+    "animation",
+    "stickman",
+    "remotion",
+    "three.js",
+    "ramontale",
+    "gemini"
+  ]
+}

@@ -1,0 +1,847 @@
+[
+ {
+  "text": "If",
+  "startMs": 180,
+  "endMs": 320
+ },
+ {
+  "text": "you",
+  "startMs": 320,
+  "endMs": 500
+ },
+ {
+  "text": "need",
+  "startMs": 500,
+  "endMs": 780
+ },
+ {
+  "text": "water",
+  "startMs": 780,
+  "endMs": 980
+ },
+ {
+  "text": "at",
+  "startMs": 980,
+  "endMs": 1320
+ },
+ {
+  "text": "home,",
+  "startMs": 1320,
+  "endMs": 1740
+ },
+ {
+  "text": "you",
+  "startMs": 1880,
+  "endMs": 2120
+ },
+ {
+  "text": "walk",
+  "startMs": 2120,
+  "endMs": 2340
+ },
+ {
+  "text": "to",
+  "startMs": 2340,
+  "endMs": 2460
+ },
+ {
+  "text": "the",
+  "startMs": 2460,
+  "endMs": 2680
+ },
+ {
+  "text": "river",
+  "startMs": 2680,
+  "endMs": 2980
+ },
+ {
+  "text": "and",
+  "startMs": 2980,
+  "endMs": 3260
+ },
+ {
+  "text": "carry",
+  "startMs": 3260,
+  "endMs": 3440
+ },
+ {
+  "text": "it",
+  "startMs": 3440,
+  "endMs": 3660
+ },
+ {
+  "text": "back",
+  "startMs": 3660,
+  "endMs": 3860
+ },
+ {
+  "text": "in",
+  "startMs": 3860,
+  "endMs": 4120
+ },
+ {
+  "text": "buckets.",
+  "startMs": 4120,
+  "endMs": 4760
+ },
+ {
+  "text": "But",
+  "startMs": 4960,
+  "endMs": 5080
+ },
+ {
+  "text": "it",
+  "startMs": 5080,
+  "endMs": 5260
+ },
+ {
+  "text": "takes",
+  "startMs": 5260,
+  "endMs": 5540
+ },
+ {
+  "text": "all",
+  "startMs": 5540,
+  "endMs": 5800
+ },
+ {
+  "text": "day.",
+  "startMs": 5800,
+  "endMs": 6460
+ },
+ {
+  "text": "So",
+  "startMs": 6640,
+  "endMs": 6800
+ },
+ {
+  "text": "you",
+  "startMs": 6800,
+  "endMs": 6940
+ },
+ {
+  "text": "dig",
+  "startMs": 6940,
+  "endMs": 7100
+ },
+ {
+  "text": "a",
+  "startMs": 7100,
+  "endMs": 7260
+ },
+ {
+  "text": "well",
+  "startMs": 7260,
+  "endMs": 7560
+ },
+ {
+  "text": "right",
+  "startMs": 7560,
+  "endMs": 7700
+ },
+ {
+  "text": "in",
+  "startMs": 7700,
+  "endMs": 7800
+ },
+ {
+  "text": "the",
+  "startMs": 7800,
+  "endMs": 7900
+ },
+ {
+  "text": "middle",
+  "startMs": 7900,
+  "endMs": 8120
+ },
+ {
+  "text": "of",
+  "startMs": 8120,
+  "endMs": 8380
+ },
+ {
+  "text": "town.",
+  "startMs": 8380,
+  "endMs": 9100
+ },
+ {
+  "text": "Now",
+  "startMs": 9360,
+  "endMs": 9520
+ },
+ {
+  "text": "the",
+  "startMs": 9520,
+  "endMs": 9760
+ },
+ {
+  "text": "water",
+  "startMs": 9760,
+  "endMs": 9980
+ },
+ {
+  "text": "is",
+  "startMs": 9980,
+  "endMs": 10300
+ },
+ {
+  "text": "close,",
+  "startMs": 10300,
+  "endMs": 10780
+ },
+ {
+  "text": "but",
+  "startMs": 10960,
+  "endMs": 11280
+ },
+ {
+  "text": "everyone",
+  "startMs": 11280,
+  "endMs": 11580
+ },
+ {
+  "text": "still",
+  "startMs": 11580,
+  "endMs": 11800
+ },
+ {
+  "text": "has",
+  "startMs": 11800,
+  "endMs": 12000
+ },
+ {
+  "text": "to",
+  "startMs": 12000,
+  "endMs": 12160
+ },
+ {
+  "text": "haul",
+  "startMs": 12160,
+  "endMs": 12300
+ },
+ {
+  "text": "it",
+  "startMs": 12300,
+  "endMs": 12500
+ },
+ {
+  "text": "home",
+  "startMs": 12500,
+  "endMs": 12740
+ },
+ {
+  "text": "by",
+  "startMs": 12740,
+  "endMs": 13100
+ },
+ {
+  "text": "hand.",
+  "startMs": 13100,
+  "endMs": 13660
+ },
+ {
+  "text": "So",
+  "startMs": 13860,
+  "endMs": 14040
+ },
+ {
+  "text": "you",
+  "startMs": 14040,
+  "endMs": 14200
+ },
+ {
+  "text": "lay",
+  "startMs": 14200,
+  "endMs": 14580
+ },
+ {
+  "text": "pipes",
+  "startMs": 14580,
+  "endMs": 14760
+ },
+ {
+  "text": "from",
+  "startMs": 14760,
+  "endMs": 14920
+ },
+ {
+  "text": "the",
+  "startMs": 14920,
+  "endMs": 15140
+ },
+ {
+  "text": "well",
+  "startMs": 15140,
+  "endMs": 15380
+ },
+ {
+  "text": "to",
+  "startMs": 15380,
+  "endMs": 15660
+ },
+ {
+  "text": "every",
+  "startMs": 15660,
+  "endMs": 15980
+ },
+ {
+  "text": "house.",
+  "startMs": 15980,
+  "endMs": 16580
+ },
+ {
+  "text": "Now",
+  "startMs": 16820,
+  "endMs": 16980
+ },
+ {
+  "text": "the",
+  "startMs": 16980,
+  "endMs": 17240
+ },
+ {
+  "text": "pipes",
+  "startMs": 17240,
+  "endMs": 17440
+ },
+ {
+  "text": "are",
+  "startMs": 17440,
+  "endMs": 17720
+ },
+ {
+  "text": "full,",
+  "startMs": 17720,
+  "endMs": 18240
+ },
+ {
+  "text": "but",
+  "startMs": 18420,
+  "endMs": 18720
+ },
+ {
+  "text": "water",
+  "startMs": 18720,
+  "endMs": 18960
+ },
+ {
+  "text": "won't",
+  "startMs": 18960,
+  "endMs": 19260
+ },
+ {
+  "text": "climb",
+  "startMs": 19260,
+  "endMs": 19460
+ },
+ {
+  "text": "up",
+  "startMs": 19460,
+  "endMs": 19620
+ },
+ {
+  "text": "by",
+  "startMs": 19620,
+  "endMs": 20020
+ },
+ {
+  "text": "itself,",
+  "startMs": 20020,
+  "endMs": 20440
+ },
+ {
+  "text": "so",
+  "startMs": 20460,
+  "endMs": 20500
+ },
+ {
+  "text": "nothing",
+  "startMs": 20800,
+  "endMs": 21040
+ },
+ {
+  "text": "comes",
+  "startMs": 21040,
+  "endMs": 21240
+ },
+ {
+  "text": "out",
+  "startMs": 21240,
+  "endMs": 21320
+ },
+ {
+  "text": "of",
+  "startMs": 21320,
+  "endMs": 21460
+ },
+ {
+  "text": "the",
+  "startMs": 21460,
+  "endMs": 21740
+ },
+ {
+  "text": "taps.",
+  "startMs": 21740,
+  "endMs": 22580
+ },
+ {
+  "text": "So",
+  "startMs": 22760,
+  "endMs": 22900
+ },
+ {
+  "text": "you",
+  "startMs": 22900,
+  "endMs": 23020
+ },
+ {
+  "text": "put",
+  "startMs": 23020,
+  "endMs": 23140
+ },
+ {
+  "text": "a",
+  "startMs": 23140,
+  "endMs": 23300
+ },
+ {
+  "text": "pump",
+  "startMs": 23300,
+  "endMs": 23480
+ },
+ {
+  "text": "on",
+  "startMs": 23480,
+  "endMs": 23620
+ },
+ {
+  "text": "the",
+  "startMs": 23620,
+  "endMs": 23820
+ },
+ {
+  "text": "well.",
+  "startMs": 23820,
+  "endMs": 24320
+ },
+ {
+  "text": "Now",
+  "startMs": 24560,
+  "endMs": 24920
+ },
+ {
+  "text": "water",
+  "startMs": 24920,
+  "endMs": 25260
+ },
+ {
+  "text": "rushes",
+  "startMs": 25260,
+  "endMs": 25340
+ },
+ {
+  "text": "into",
+  "startMs": 25560,
+  "endMs": 25880
+ },
+ {
+  "text": "every",
+  "startMs": 25880,
+  "endMs": 26260
+ },
+ {
+  "text": "house,",
+  "startMs": 26260,
+  "endMs": 26520
+ },
+ {
+  "text": "but",
+  "startMs": 26960,
+  "endMs": 27060
+ },
+ {
+  "text": "in",
+  "startMs": 27060,
+  "endMs": 27180
+ },
+ {
+  "text": "the",
+  "startMs": 27180,
+  "endMs": 27440
+ },
+ {
+  "text": "morning",
+  "startMs": 27440,
+  "endMs": 27720
+ },
+ {
+  "text": "when",
+  "startMs": 27720,
+  "endMs": 28040
+ },
+ {
+  "text": "everyone",
+  "startMs": 28040,
+  "endMs": 28420
+ },
+ {
+  "text": "opens",
+  "startMs": 28420,
+  "endMs": 28660
+ },
+ {
+  "text": "their",
+  "startMs": 28660,
+  "endMs": 28900
+ },
+ {
+  "text": "tap",
+  "startMs": 28900,
+  "endMs": 29060
+ },
+ {
+  "text": "at",
+  "startMs": 29060,
+  "endMs": 29420
+ },
+ {
+  "text": "once,",
+  "startMs": 29420,
+  "endMs": 29800
+ },
+ {
+  "text": "the",
+  "startMs": 29960,
+  "endMs": 30000
+ },
+ {
+  "text": "pressure",
+  "startMs": 30280,
+  "endMs": 30620
+ },
+ {
+  "text": "drops",
+  "startMs": 30620,
+  "endMs": 30880
+ },
+ {
+  "text": "to",
+  "startMs": 30880,
+  "endMs": 30980
+ },
+ {
+  "text": "a",
+  "startMs": 30980,
+  "endMs": 31280
+ },
+ {
+  "text": "trickle.",
+  "startMs": 31280,
+  "endMs": 32020
+ },
+ {
+  "text": "So",
+  "startMs": 32320,
+  "endMs": 32480
+ },
+ {
+  "text": "you",
+  "startMs": 32480,
+  "endMs": 32680
+ },
+ {
+  "text": "pump",
+  "startMs": 32680,
+  "endMs": 32860
+ },
+ {
+  "text": "the",
+  "startMs": 32860,
+  "endMs": 33100
+ },
+ {
+  "text": "water",
+  "startMs": 33100,
+  "endMs": 33320
+ },
+ {
+  "text": "up",
+  "startMs": 33320,
+  "endMs": 33500
+ },
+ {
+  "text": "into",
+  "startMs": 33500,
+  "endMs": 33700
+ },
+ {
+  "text": "a",
+  "startMs": 33700,
+  "endMs": 33880
+ },
+ {
+  "text": "big",
+  "startMs": 33880,
+  "endMs": 34280
+ },
+ {
+  "text": "tank",
+  "startMs": 34280,
+  "endMs": 34500
+ },
+ {
+  "text": "on",
+  "startMs": 34500,
+  "endMs": 34780
+ },
+ {
+  "text": "tall",
+  "startMs": 34840,
+  "endMs": 34920
+ },
+ {
+  "text": "legs,",
+  "startMs": 35260,
+  "endMs": 35540
+ },
+ {
+  "text": "higher",
+  "startMs": 35840,
+  "endMs": 36100
+ },
+ {
+  "text": "than",
+  "startMs": 36100,
+  "endMs": 36360
+ },
+ {
+  "text": "every",
+  "startMs": 36360,
+  "endMs": 36720
+ },
+ {
+  "text": "roof.",
+  "startMs": 36720,
+  "endMs": 37320
+ },
+ {
+  "text": "Now",
+  "startMs": 37720,
+  "endMs": 38160
+ },
+ {
+  "text": "gravity",
+  "startMs": 38160,
+  "endMs": 38480
+ },
+ {
+  "text": "pushes",
+  "startMs": 38480,
+  "endMs": 38700
+ },
+ {
+  "text": "it",
+  "startMs": 38700,
+  "endMs": 38880
+ },
+ {
+  "text": "down",
+  "startMs": 38880,
+  "endMs": 39040
+ },
+ {
+  "text": "the",
+  "startMs": 39040,
+  "endMs": 39280
+ },
+ {
+  "text": "pipes",
+  "startMs": 39280,
+  "endMs": 39940
+ },
+ {
+  "text": "and",
+  "startMs": 39940,
+  "endMs": 40320
+ },
+ {
+  "text": "every",
+  "startMs": 40320,
+  "endMs": 40600
+ },
+ {
+  "text": "tap",
+  "startMs": 40640,
+  "endMs": 40740
+ },
+ {
+  "text": "runs",
+  "startMs": 40960,
+  "endMs": 41460
+ },
+ {
+  "text": "strong",
+  "startMs": 41460,
+  "endMs": 41880
+ },
+ {
+  "text": "even",
+  "startMs": 41880,
+  "endMs": 42040
+ },
+ {
+  "text": "at",
+  "startMs": 42040,
+  "endMs": 42280
+ },
+ {
+  "text": "rush",
+  "startMs": 42280,
+  "endMs": 42580
+ },
+ {
+  "text": "hour,",
+  "startMs": 42580,
+  "endMs": 42800
+ },
+ {
+  "text": "and",
+  "startMs": 43340,
+  "endMs": 43460
+ },
+ {
+  "text": "when",
+  "startMs": 43460,
+  "endMs": 43580
+ },
+ {
+  "text": "the",
+  "startMs": 43580,
+  "endMs": 43840
+ },
+ {
+  "text": "power",
+  "startMs": 43840,
+  "endMs": 44060
+ },
+ {
+  "text": "goes",
+  "startMs": 44060,
+  "endMs": 44320
+ },
+ {
+  "text": "out",
+  "startMs": 44320,
+  "endMs": 44460
+ },
+ {
+  "text": "and",
+  "startMs": 44460,
+  "endMs": 44560
+ },
+ {
+  "text": "the",
+  "startMs": 44560,
+  "endMs": 44780
+ },
+ {
+  "text": "pump",
+  "startMs": 44780,
+  "endMs": 45240
+ },
+ {
+  "text": "stops,",
+  "startMs": 45240,
+  "endMs": 45780
+ },
+ {
+  "text": "the",
+  "startMs": 45920,
+  "endMs": 46160
+ },
+ {
+  "text": "tank",
+  "startMs": 46160,
+  "endMs": 46340
+ },
+ {
+  "text": "is",
+  "startMs": 46340,
+  "endMs": 46580
+ },
+ {
+  "text": "still",
+  "startMs": 46580,
+  "endMs": 46940
+ },
+ {
+  "text": "full",
+  "startMs": 46940,
+  "endMs": 47480
+ },
+ {
+  "text": "and",
+  "startMs": 47480,
+  "endMs": 47600
+ },
+ {
+  "text": "the",
+  "startMs": 47600,
+  "endMs": 47820
+ },
+ {
+  "text": "water",
+  "startMs": 47820,
+  "endMs": 48140
+ },
+ {
+  "text": "keeps",
+  "startMs": 48140,
+  "endMs": 48180
+ },
+ {
+  "text": "flowing",
+  "startMs": 48460,
+  "endMs": 48840
+ },
+ {
+  "text": "all",
+  "startMs": 48840,
+  "endMs": 49140
+ },
+ {
+  "text": "night.",
+  "startMs": 49140,
+  "endMs": 50000
+ },
+ {
+  "text": "You",
+  "startMs": 50180,
+  "endMs": 50400
+ },
+ {
+  "text": "just",
+  "startMs": 50400,
+  "endMs": 50600
+ },
+ {
+  "text": "built",
+  "startMs": 50600,
+  "endMs": 50760
+ },
+ {
+  "text": "a",
+  "startMs": 50760,
+  "endMs": 51040
+ },
+ {
+  "text": "water",
+  "startMs": 51040,
+  "endMs": 51440
+ },
+ {
+  "text": "tower.",
+  "startMs": 51440,
+  "endMs": 51600
+ }
+]
