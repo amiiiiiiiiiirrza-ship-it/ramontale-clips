@@ -1,11 +1,11 @@
 <div align="center">
 
-# 🎬 RamonTale-Clips
+# 🎬 رامون‌طالع کلیپس (RamonTale-Clips)
 
-**End-to-end 9:16 vertical 3D explainer shorts generator for Gemini CLI, Antigravity, and Gemini Web**  
-*Powered by Remotion + React Three Fiber (Three.js) — every frame rendered in code.*
+**ساخت خودکار شورت‌ ویدیوهای عمودی ۹:۱۶ سه‌بعدی از صفر تا صد در Gemini CLI، Antigravity و Gemini Web**  
+*مبتنی بر Remotion و React Three Fiber (Three.js) — تمام فریم‌ها با کد رندر می‌شوند.*
 
-[![Website](https://img.shields.io/badge/Website-ramontale.com-DC2626?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ramontale.com/)
+[![وب‌سایت](https://img.shields.io/badge/وب‌سایت-ramontale.com-DC2626?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ramontale.com/)
 [![Remotion](https://img.shields.io/badge/Remotion-4.0-0B84F3?style=for-the-badge&logo=react&logoColor=white)](https://www.remotion.dev/)
 [![Three.js](https://img.shields.io/badge/Three.js-0.186-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
 
@@ -13,52 +13,52 @@
 
 ---
 
-## ✨ Overview
+## ✨ معرفی
 
-**RamonTale-Clips** is a Gemini extension & agent skill created by **[Ramon Tale (رامون طالع)](https://github.com/ramon-tale)** that directs and renders complete **1080×1920 (9:16)** 3D explainer shorts from a topic or a voiceover file — **without calling any AI image or video generation model**.
+**RamonTale-Clips** یک اکستنشن و اسکیل اختصاصی برای Gemini است که توسط **[رامون طالع](https://github.com/ramon-tale)** ساخته شده تا ویدیوهای کوتاه توضیحی عمودی با کیفیت **1080×1920 (۹:۱۶)** را از روی یک موضوع یا فایل صدای شما بسازد — **بدون اینکه هیچ مدل هوش مصنوعی تولید تصویر یا ویدیو فراخوانی شود**.
 
-Every scene, character, prop, camera move, lighting rig, sound effect, and word-synced caption is built programmatically using **Remotion**, **Three.js**, and **React Three Fiber**.
+تمام صحنه‌ها، کاراکترها، آبجکت‌ها، حرکت دوربین، نورپردازی، افکت‌های صوتی و زیرنویسِ هماهنگ با کلمه، مستقیماً در کد با **Remotion**، **Three.js** و **React Three Fiber** ساخته و رندر می‌شوند.
 
-### Two Visual Styles
-1. **Normal 3D (Toon / Stickman):** 3D stickman characters (ball head, bean body, stick limbs), toon shading with ink outlines, expressive swap-faces, built-in places, and props.
-2. **Semi-Realistic (PBR):** Real-scale PBR environments with textures, sky light, soft shadows, ambient occlusion, and bloom — focused on machines, engineering, and architecture.
-
----
-
-## 🚀 Prerequisites
-
-* **Node.js 20+** (with `npm`)
-* **~1.5 GB free disk space** for initial setup (+ ~1 GB working space while rendering)
-* **Gemini CLI** (or an agent environment supporting `SKILL.md` / Gemini extensions)
-
-> **Note:** No Python or system FFmpeg installation is required — Remotion bundles its own FFmpeg and headless Chrome shell during setup.
+### دو سبک بصری قابل انتخاب
+1. **سه‌بعدی کارتونی (`Normal 3D`):** کاراکترهای استیکمن سه‌بعدی، سایه‌زنی کارتونی (`Toon Shading`) با خطوط دور مشکی، تغییر حالت چهره و محیط‌ها و آبجکت‌های آماده.
+2. **شبه‌واقعی (`Semi-Realistic PBR`):** دنیای سه‌بعدی با مقیاس واقعی، بافت‌های PBR، نور آسمان، سایه نرم، Ambient Occlusion و Bloom — مناسب نمایش ماشین‌آلات، سازه‌ها و فضاهای فنی (بدون کاراکتر).
 
 ---
 
-## 📦 Installation & Setup
+## 🚀 پیش‌نیازها
 
-### Option 1: Install as a Gemini CLI Extension (Recommended)
+* **Node.js نسخه ۲۰ یا بالاتر** (به همراه `npm`)
+* **حدود ۱.۵ گیگابایت فضای خالی** برای راه‌اندازی اولیه (به علاوه حدود ۱ گیگابایت فضای موقت هنگام رندر)
+* **Gemini CLI** یا محیط ایجنتی که از `SKILL.md` و اکستنشن‌های Gemini پشتیبانی کند
+
+> **نکته:** نیازی به نصب جداگانه Python یا FFmpeg نیست؛ موتور Remotion به‌صورت خودکار FFmpeg و مرورگر بدون رابط کاربری (Headless Chrome) خود را نصب می‌کند.
+
+---
+
+## 📦 نصب و راه‌اندازی
+
+### روش ۱: نصب به‌عنوان اکستنشن Gemini CLI (پیشنهادی)
 
 ```bash
 gemini extensions install https://github.com/ramon-tale/ramontale-clips
 ```
 
-### Option 2: Clone Locally
+### روش ۲: کلون دستی مخزن
 
 ```bash
 git clone https://github.com/ramon-tale/ramontale-clips.git
 cd ramontale-clips
 ```
 
-### Initialize the Local Video Engine
+### راه‌اندازی موتور رندر روی سیستم
 
-Check what is installed on your machine first:
+ابتدا ابزارهای نصب‌شده روی سیستم را بررسی کنید:
 
 ```bash
 node scripts/check-tools.mjs
 ```
 
-If any dependencies are missing, initialize your workspace (`~/RamonTale-Clips/.engine`) step-by-step:
+اگر بخشی از پیش‌نیازها نصب نباشد، محیط کاری (`~/RamonTale-Clips/.engine`) را مرحله‌به‌مرحله بسازید:
 
 ```bash
 node scripts/init-workspace.mjs folders
@@ -67,63 +67,53 @@ node scripts/init-workspace.mjs browser
 node scripts/init-workspace.mjs speech
 ```
 
-Re-run `node scripts/check-tools.mjs` to confirm `"ok": true`.
+پس از پایان، دوباره `node scripts/check-tools.mjs` را اجرا کنید تا مقدار `"ok": true` را ببینید.
 
 ---
 
-## 🎯 How to Use
+## 🎯 روش استفاده
 
-Once installed, start a chat in Gemini CLI / Antigravity and say any of the following:
+پس از نصب، در چت Gemini CLI یا Antigravity کافیست یکی از این جملات را بنویسید:
 
+* `"یه شورت ویدیو بساز"` / `"یه کلیپ بساز"`
 * `"make a short"` / `"make a clip"` / `"ramontale-clips"`
-* `"یه شورت ویدیو بساز"` (supports Persian & English!)
-* Or **drop a voiceover file** directly and ask for a video.
+* یا **فایل صدای (Voiceover) خودتان را بفرستید** و بخواهید ویدیویش را بسازد.
 
-### Production Flow
+### مراحل تولید ویدیو در اسکیل
 
-| Step | What Happens |
+| مرحله | چه اتفاقی می‌افتد؟ |
 | :--- | :--- |
-| **0. Style & Language** | Pick **1) Normal 3D** or **2) Semi-Realistic**, and choose your script/caption language. |
-| **1. Topic** | Pick from 3 fresh suggested topics (checked against `data/made-topics.json`) or type your own. |
-| **2. Script** | Generates a ~165-word (~50s) 2nd-person script with a twist at 70–85% and a loopable ending. |
-| **3. Voice** | Drop your recorded or generated voiceover audio file. |
-| **3b. Assets** | Lists all required places, props, and characters and builds any missing ones into `engine/src/kit/`. |
-| **4. Build** | Runs word-level timing (`whisper-small.en`), writes storyboard & TSX scenes, and generates a still contact sheet. |
-| **5. Render** | Renders **1080×1920 @ 30fps** via Remotion (`npx remotion render`) and runs a visual self-check. |
-| **6. Deliver** | Outputs the final MP4 path and logs the topic in `scripts/topics.mjs`. |
+| **۰. سبک و زبان** | انتخاب بین **۱) Normal 3D** یا **۲) Semi-Realistic** و انتخاب زبان سناریو و زیرنویس (پیش‌فرض فارسی در صورت مکالمه فارسی). |
+| **۱. موضوع** | پیشنهاد ۳ موضوع تازه (با بررسی `data/made-topics.json` برای جلوگیری از تکرار) یا نوشتن موضوع دلخواه شما. |
+| **۲. سناریو** | نوشتن متن حدود ۱۶۵ کلمه‌ای (~۵۰ ثانیه)، لحن دوم‌شخص، چرخش داستانی در ۷۰ تا ۸۵٪ ویدیو و پایان لوپ‌پذیر. |
+| **۳. صدا** | ارسال فایل صوتی ضبط‌شده یا ساخته‌شده توسط شما. |
+| **۳ب. دارایی‌ها (Assets)** | لیست کردن تمام مکان‌ها، آبجکت‌ها و کاراکترهای مورد نیاز و ساخت موارد جدید داخل `engine/src/kit/`. |
+| **۴. ساخت صحنه‌ها** | استخراج تایمینگ دقیق کلمات با Whisper، طراحی استوری‌بورد، کدنویسی صحنه‌های TSX و ساخت شیت پیش‌نمایش. |
+| **۵. رندر** | خروجی گرفتن با ابعاد **1080×1920 و ۳۰ فریم‌برثانیه** با Remotion (`npx remotion render`) و بررسی کیفیت خروجی. |
+| **۶. تحویل** | ارائه مسیر فایل MP4 نهایی و ثبت موضوع در `scripts/topics.mjs`. |
 
-> **Gemini Web (No Local Shell):** If you use this skill in a web-only environment without shell access, the skill guides you through steps 0–4b and outputs the complete `.tsx` scene files (`Short.tsx`, `parts/partN.tsx`, `Root.tsx`) to drop into `~/RamonTale-Clips/.engine/src/shorts/<slug>/` for local rendering.
+> **استفاده در Gemini Web (بدون دسترسی به ترمینال):** در محیط وب، اسکیل شما را از مرحله ۰ تا ۴ب راهنمایی می‌کند و فایل‌های آماده TSX (`Short.tsx`، `parts/partN.tsx`، `Root.tsx`) را تحویل می‌دهد تا در مسیر `~/RamonTale-Clips/.engine/src/shorts/<slug>/` قرار دهید و روی سیستم خود رندر بگیرید.
 
 ---
 
-## 📂 Repository Structure
+## 📂 ساختار مخزن
 
 ```text
 ramontale-clips/
-├── gemini-extension.json       # Gemini CLI extension manifest
-├── GEMINI.md                   # Extension entry context
-├── skills/ramontale-clips/     # Skill definition (SKILL.md) & step-by-step reference guides
-├── scripts/                    # Workspace setup, tool checker & topic history tracker
-├── data/                       # Made-topics tracking JSON
-└── engine/                     # Remotion + React Three Fiber 3D rendering engine
-    ├── src/kit/                # Reusable 3D characters, places, props, camera, captions & FX
-    ├── src/shorts/             # Example & generated short compositions
-    ├── scripts/                # Transcribe (Whisper), SFX mixer, mastering & contact sheet scripts
-    └── public/sfx/             # Built-in sound effects & audio beds
+├── gemini-extension.json       # فایل معرفی اکستنشن Gemini CLI
+├── GEMINI.md                   # فایل ورودی کانتکست اکستنشن
+├── skills/ramontale-clips/     # تعریف اسکیل (SKILL.md) و راهنماهای هر مرحله
+├── scripts/                    # اسکریپت‌های بررسی ابزار، ساخت ورک‌اسپیس و ثبت موضوعات
+├── data/                       # فایل JSON تاریخچه موضوعات ساخته‌شده
+└── engine/                     # موتور سه‌بعدی Remotion + React Three Fiber
+    ├── src/kit/                # کامپوننت‌های آماده کاراکتر، مکان‌ها، آبجکت‌ها، دوربین، زیرنویس و افکت‌ها
+    ├── src/shorts/             # نمونه‌ها و پروژه‌های شورت‌ ویدیوها
+    ├── scripts/                # اسکریپت‌های Whisper، میکس صدا، مسترینگ و Contact Sheet
+    └── public/sfx/             # افکت‌های صوتی و موزیک پس‌زمینه آماده
 ```
 
 ---
 
-## 🌐 معرفی کوتاه (فارسی)
-
-**RamonTale-Clips** یک اکستنشن و اسکیل اختصاصی برای ساخت خودکار ویدیوهای کوتاه عمودی (**9:16**) به صورت **سه‌بعدی با کد** (با استفاده از **Remotion** و **Three.js**) است که توسط **[رامون طالع](https://ramontale.com/)** ساخته شده است.
-
-* بدون نیاز به مدل‌های تولید تصویر یا ویدیوی هوش مصنوعی (تمام صحنه‌ها، کاراکترها، دوربین، نورپردازی، افکت صوتی و زیرنویس هماهنگ با کلمه، در کد رندر می‌شوند).
-* دارای **۲ سبک بصری**: سه‌بعدی کارتونی (`Normal 3D` با کاراکتر استیکمن) و شبه‌واقعی (`Semi-Realistic PBR`).
-* **نحوه استفاده:** کافیست پس از نصب در Gemini CLI یا محیط اسکیل، بگویید `"make a short"` یا `"یه ویدیو کوتاه بساز"` یا فایل صدای خود را بدهید تا اسکیل مرحله‌به‌مرحله سناریو، صحنه‌های سه‌بعدی و خروجی نهایی `1080×1920` را بسازد.
-
----
-
 <div align="center">
-Built by <a href="https://ramontale.com/">Ramontale.com</a> • <a href="https://www.youtube.com/@RamonTale">YouTube</a> • <a href="https://ble.ir/Ramontaleco">Bale</a>
+ساخته‌شده توسط <a href="https://ramontale.com/">Ramontale.com</a> • <a href="https://www.youtube.com/@RamonTale">یوتیوب</a> • <a href="https://ble.ir/Ramontaleco">بله</a>
 </div>
