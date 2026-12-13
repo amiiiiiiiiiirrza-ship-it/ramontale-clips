@@ -1,6 +1,6 @@
 name: Validate Codex Workbench
 
-on:
+"on":
   pull_request:
     branches: [main]
   push:
