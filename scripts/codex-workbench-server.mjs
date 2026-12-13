@@ -14,6 +14,7 @@ import { join } from "node:path";
 const HOST = "0.0.0.0";
 const PORT = Number(process.env.CODEX_WORKBENCH_PORT || 4173);
 const CODEX_HOME = process.env.CODEX_HOME || join(homedir(), ".codex");
+const CODEX_BIN = join(homedir(), ".local", "bin", "codex");
 const REGISTRY_PATH = join(CODEX_HOME, "xingchi-router-registry.json");
 const HTML_PATH = join(process.cwd(), "web", "codex-workbench.html");
 const WORKSPACE = process.cwd();
@@ -188,7 +189,7 @@ const server = createServer(async (req, res) => {
     delete childEnv.OPENAI_API_KEY;
     delete childEnv.CODEX_API_KEY;
 
-    const child = spawn("codex", args, {
+    const child = spawn(CODEX_BIN, args, {
       cwd: WORKSPACE,
       env: childEnv,
       stdio: ["ignore", "pipe", "pipe"]
