@@ -11,8 +11,10 @@
 import { spawn, spawnSync } from "node:child_process";
 import {
   chmodSync,
+  closeSync,
   existsSync,
   mkdirSync,
+  openSync,
   readFileSync,
   renameSync,
   writeFileSync
@@ -188,51 +190,31 @@ async function waitForService(url, expectedName) {
 }
 
 function startRouterWithSecrets() {
-  const setup = spawnSync("sudo", [
-    "-n", "install", "-d",
-    "-o", "xingchi-proxy",
-    "-g", "xingchi-proxy",
-    "-m", "700",
-    ROUTER_RUNTIME_DIR
-  ], { stdio: "ignore" });
+  // Keep API keys out of environment variables, command-line arguments, and
+  // Codex's process tree. Send them only through the router's private stdin.
+  const routerEnv = {
+    PATH: process.env.PATH || "/usr/local/bin:/usr/bin:/bin",
+    HOME: process.env.HOME || homedir(),
+    ROUTER_REGISTRY_PATH: REGISTRY_PATH,
+    XINGCHI_ROUTER_PORT: String(ROUTER_PORT)
+  };
 
-  if (setup.status !== 0) {
-    console.error("The dedicated Xingchi router account is missing. Rebuild the Codespace after applying the repository devcontainer configuration.");
-    return false;
-  }
-
-  const registryCopy = spawnSync("sudo", [
-    "-n", "install",
-    "-o", "xingchi-proxy",
-    "-g", "xingchi-proxy",
-    "-m", "600",
-    REGISTRY_PATH,
-    ROUTER_RUNTIME_REGISTRY
-  ], { stdio: "ignore" });
-
-  if (registryCopy.status !== 0) {
-    console.error("Could not prepare the isolated Xingchi router registry.");
-    return false;
-  }
-
-  // sudo intentionally sanitizes most environment variables. Pass the two
-  // non-secret router settings as explicit env assignments to /usr/bin/env,
-  // so the isolated process can always find its private registry after sudo.
-  const child = spawn("sudo", [
-    "-n", "-u", "xingchi-proxy", "--",
-    "/usr/bin/env",
-    "ROUTER_REGISTRY_PATH=" + ROUTER_RUNTIME_REGISTRY,
-    "XINGCHI_ROUTER_PORT=" + String(ROUTER_PORT),
-    process.execPath,
-    ROUTER_PATH
-  ], {
+  const logDir = join(CODEX_HOME, "logs");
+  mkdirSync(logDir, { recursive: true, mode: 0o700 });
+  const logFd = openSync(join(logDir, "xingchi-router.log"), "a", 0o600);
+  const child = spawn(process.execPath, [ROUTER_PATH], {
     cwd: process.cwd(),
+    env: routerEnv,
     detached: true,
-    stdio: ["pipe", "ignore", "ignore"]
+    stdio: ["pipe", logFd, logFd]
   });
 
   child.on("error", (error) => {
-    console.error("Could not start the isolated Xingchi router: " + (error.code || "PROCESS_ERROR"));
+    try {
+      writeFileSync(join(logDir, "xingchi-router-start-error.txt"),
+        "Router process could not start: " + (error.code || "PROCESS_ERROR") + "\\n",
+        { mode: 0o600 });
+    } catch {}
   });
 
   const keyMaterial = JSON.stringify({
@@ -242,20 +224,32 @@ function startRouterWithSecrets() {
 
   child.stdin.end(keyMaterial);
   child.unref();
+  closeSync(logFd);
   return true;
 }
 
 function startDetached(scriptPath, env) {
+  const logDir = join(CODEX_HOME, "logs");
+  mkdirSync(logDir, { recursive: true, mode: 0o700 });
+  const logName = scriptPath.endsWith("codex-workbench-server.mjs")
+    ? "codex-workbench.log"
+    : "codex-service.log";
+  const logFd = openSync(join(logDir, logName), "a", 0o600);
   const child = spawn(process.execPath, [scriptPath], {
     cwd: process.cwd(),
     env,
     detached: true,
-    stdio: "ignore"
+    stdio: ["ignore", logFd, logFd]
   });
   child.on("error", (error) => {
-    console.error("Could not start " + scriptPath.split("/").pop() + ": " + (error.code || "PROCESS_ERROR"));
+    try {
+      writeFileSync(join(logDir, logName + ".start-error"),
+        "Process could not start: " + (error.code || "PROCESS_ERROR") + "\\n",
+        { mode: 0o600 });
+    } catch {}
   });
   child.unref();
+  closeSync(logFd);
 }
 
 mkdirSync(CODEX_HOME, { recursive: true, mode: 0o700 });
