@@ -9,7 +9,7 @@
     }
   },
   "remoteUser": "vscode",
-  "postCreateCommand": "node scripts/check-codex-workbench.mjs && sudo npm install --global @openai/codex && codex --version",
+  "postCreateCommand": "node scripts/check-codex-workbench.mjs && mkdir -p \"$HOME/.local\" && npm config set prefix \"$HOME/.local\" && npm install --global @openai/codex && \"$HOME/.local/bin/codex\" --version",
   "postStartCommand": "node scripts/codex-router-start.mjs",
   "postAttachCommand": "node scripts/codex-router-start.mjs",
   "forwardPorts": [
