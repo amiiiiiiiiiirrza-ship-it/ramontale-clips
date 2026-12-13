@@ -230,6 +230,7 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
 
     var finalSummary = null;
     var firstFailure = "";
+    var auditFailure = "";
     try {
       var response = await fetch("/api/audit", { method: "POST" });
       if (!response.ok) {
@@ -260,7 +261,7 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
             } else if (event.type === "audit.completed") {
               finalSummary = event;
             } else if (event.type === "audit.error") {
-              throw new Error(event.message || "خطای آزمون");
+              auditFailure = event.message || "خطای آزمون";
             }
           } catch (error) {
             if (error && error.message && error.message !== "Unexpected end of JSON input") {
@@ -270,22 +271,11 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
         });
       }
 
-      await refreshModels();
-      if (finalSummary) {
-        var protectedText = finalSummary.protectedGroups && finalSummary.protectedGroups.length
-          ? " · بدون حذف از " + finalSummary.protectedGroups.join(" و ") + " چون هیچ مدلی در آن گروه پاسخ نداد"
-          : "";
-        setStatus(
-          "پایان بررسی: " + finalSummary.passed + " سالم · " +
-          finalSummary.removed + " حذف‌شده · " +
-          finalSummary.inconclusive + " نامشخص" + protectedText,
-          true
-        );
-      } else {
-        setStatus("اتصال بررسی قطع شد؛ وضعیت مدل‌ها را تازه‌سازی کن.", false);
-      }
+      if (auditFailure) throw new Error(auditFailure);
+      if (!finalSummary) auditFailure = "اتصال بررسی قطع شد؛ وضعیت مدل‌ها را تازه‌سازی کن.";
     } catch (error) {
-      setStatus(error.message || "بررسی مدل‌ها ناموفق بود.", false);
+      auditFailure = error.message || "بررسی مدل‌ها ناموفق بود.";
+      setStatus(auditFailure, false);
     } finally {
       running = false;
       await refreshModels();
@@ -300,6 +290,7 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
           true
         );
       }
+      else if (auditFailure) setStatus(auditFailure, false);
     }
   }
 
