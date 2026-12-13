@@ -215,20 +215,18 @@ function startRouterWithSecrets() {
     return false;
   }
 
-  const routerEnv = {
-    PATH: process.env.PATH || "/usr/local/bin:/usr/bin:/bin",
-    HOME: "/nonexistent",
-    ROUTER_REGISTRY_PATH: ROUTER_RUNTIME_REGISTRY,
-    XINGCHI_ROUTER_PORT: String(ROUTER_PORT)
-  };
-
+  // sudo intentionally sanitizes most environment variables. Pass the two
+  // non-secret router settings as explicit env assignments to /usr/bin/env,
+  // so the isolated process can always find its private registry after sudo.
   const child = spawn("sudo", [
-    "-n", "-u", "xingchi-proxy",
+    "-n", "-u", "xingchi-proxy", "--",
+    "/usr/bin/env",
+    "ROUTER_REGISTRY_PATH=" + ROUTER_RUNTIME_REGISTRY,
+    "XINGCHI_ROUTER_PORT=" + String(ROUTER_PORT),
     process.execPath,
     ROUTER_PATH
   ], {
     cwd: process.cwd(),
-    env: routerEnv,
     detached: true,
     stdio: ["pipe", "ignore", "ignore"]
   });
