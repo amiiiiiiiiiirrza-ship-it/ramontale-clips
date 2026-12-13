@@ -29,8 +29,10 @@ Before acting, read:
 - Never invent an output path or claim success without checking that the file exists.
 
 ## Credentials
-- OpenAI Codex API authentication and the Xingchi provider are separate.
-- Use environment variables only: `OPENAI_API_KEY` for an OpenAI Platform key and `XINGCHI_API_KEY` for the Xingchi key.
-- The Xingchi profile uses the Responses API over ordinary HTTP; WebSockets are disabled in its Codex provider configuration.
+- This project uses two Xingchi keys, not an OpenAI Platform key.
+- Use environment variables only: `XINGCHI_API_KEY` and `XINGCHI_API_KEY_2`.
+- Select the first key with `codex --profile ramontale-xingchi`; select the second with `codex --profile ramontale-xingchi-2`.
+- Both profiles use the Xingchi Responses API over ordinary HTTP; WebSockets are disabled.
+- Codex discovers the provider model catalog through the provider's `/models` endpoint. Do not hardcode a model list unless the user explicitly requests a pinned catalog.
 - Never place secret values in project files or Git. Do not echo, print, or inspect key values.
-- Provider configuration lives in the user's `~/.codex/` directory, not in this repository's `.codex/config.toml`, because Codex ignores project-level provider/auth settings.
+- Provider configuration lives in the user's `~/.codex/` directory, not in this repository's `.codex/config.toml`.
