@@ -367,7 +367,8 @@ const server = createServer(async (req, res) => {
           total: registry.models.length,
           model: model.displayName,
           keyLabel: model.keyLabel,
-          status: result.status
+          status: result.status,
+          reason: result.reason
         });
       }
     };
