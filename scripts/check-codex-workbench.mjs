@@ -51,8 +51,15 @@ new vm.Script(inlineScripts[0][1], { filename: "codex-workbench-inline.js" });
 console.log("OK browser Workbench JavaScript.");
 
 const router = readFileSync("scripts/codex-xingchi-router.mjs", "utf8");
+const start = readFileSync("scripts/codex-router-start.mjs", "utf8");
 if (!router.includes('const HOST = "127.0.0.1"')) {
   throw new Error("Xingchi router must bind to loopback only.");
+}
+if (!start.includes('http_headers = { "x-openai-actor-authorization" = "local-image-extension" }')) {
+  throw new Error("Codex provider must supply Xingchi's coding-client actor header.");
+}
+if (!router.includes('req.headers["x-openai-actor-authorization"]')) {
+  throw new Error("Xingchi router must forward the coding-client actor header.");
 }
 if (!router.includes("await readKeyMaterial()")) {
   throw new Error("Xingchi router must receive credentials through its private startup pipe.");
