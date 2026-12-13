@@ -168,7 +168,7 @@ function runModelProbe(model) {
         finish({ status: "passed", permanent: false, reason: "" });
         return;
       }
-      const permanent = /(model_not_found|not supported by any configured account|unknown model|invalid model|model.{0,40}(retired|disabled|unavailable))/i.test(diagnostic);
+      const permanent = /(model_not_found|not supported by any configured account|unknown model|invalid model|model.{0,80}(retired|disabled|unavailable|unsupported|not supported|not found)|unsupported.{0,80}model)/i.test(diagnostic);
       finish({
         status: permanent ? "failed_permanent" : "inconclusive",
         permanent,
