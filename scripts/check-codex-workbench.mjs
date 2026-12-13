@@ -24,6 +24,12 @@ for (const path of scripts) {
 }
 
 const devcontainer = JSON.parse(readFileSync(".devcontainer/devcontainer.json", "utf8"));
+const installCommand = String(devcontainer.postCreateCommand || "");
+if (installCommand.includes("sudo npm") ||
+    !installCommand.includes('npm config set prefix "$HOME/.local"') ||
+    !installCommand.includes('"$HOME/.local/bin/codex" --version')) {
+  throw new Error("Codex must be installed as the non-root Codespaces user in $HOME/.local.");
+}
 if (!Array.isArray(devcontainer.forwardPorts) || !devcontainer.forwardPorts.includes(4173)) {
   throw new Error("Codespaces must forward Workbench port 4173.");
 }
@@ -53,6 +59,10 @@ if (!router.includes("await readKeyMaterial()")) {
 }
 
 const workbenchServer = readFileSync("scripts/codex-workbench-server.mjs", "utf8");
+if (!workbenchServer.includes('const CODEX_BIN = join(homedir(), ".local", "bin", "codex")') ||
+    !workbenchServer.includes("spawn(CODEX_BIN, args")) {
+  throw new Error("Workbench must launch the user-local Codex binary directly.");
+}
 if (!workbenchServer.includes("delete childEnv.XINGCHI_API_KEY") ||
     !workbenchServer.includes("delete childEnv.XINGCHI_API_KEY_2")) {
   throw new Error("Codex subprocess must not inherit Xingchi API keys.");
