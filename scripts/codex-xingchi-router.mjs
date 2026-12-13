@@ -105,12 +105,11 @@ const server = createServer(async (req, res) => {
 
   if (req.method === "GET" && pathname === "/health") {
     const registry = readRegistry();
-    const envNames = [...new Set(registry.models.map((item) => item.envName))];
     sendJson(res, 200, {
       service: "codex-xingchi-router",
       ok: registry.models.length > 0,
       models: registry.models.length,
-      configuredKeys: envNames.filter((name) => Boolean(process.env[name])).length
+      configuredKeys: [keyMaterial.key1, keyMaterial.key2].filter(Boolean).length
     });
     return;
   }

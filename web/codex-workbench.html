@@ -200,10 +200,15 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
           });
           if (preferred) modelSelect.value = preferred.slug;
         }
-        setStatus(models.length + " مدل آماده است", true);
+        if (!health.routerReady) {
+          setStatus("مدل‌ها دریافت شدند، اما روتر Xingchi پاسخ نمی‌دهد", false);
+        } else if (health.busy) {
+          setStatus("Codex در حال اجراست", true);
+        } else {
+          setStatus(models.length + " مدل آماده است · " + (health.configuredKeys || 0) + " کلید متصل", true);
+        }
       }
-      sendBtn.disabled = !models.length || running;
-      if (health.busy) setStatus("Codex در حال اجراست", true);
+      sendBtn.disabled = !models.length || !health.routerReady || running;
     } catch (error) {
       setStatus("اتصال به محیط Codex برقرار نشد", false);
     }
