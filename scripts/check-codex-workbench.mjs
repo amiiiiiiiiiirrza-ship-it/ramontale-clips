@@ -30,8 +30,9 @@ if (!Array.isArray(devcontainer.forwardPorts) || !devcontainer.forwardPorts.incl
 if (devcontainer.portsAttributes?.["4173"]?.visibility !== "private") {
   throw new Error("Codex Workbench port 4173 must remain Private.");
 }
-if (devcontainer.postStartCommand !== "node scripts/codex-router-start.mjs") {
-  throw new Error("Codespaces must start the router and Workbench at container start.");
+if (devcontainer.postStartCommand !== "node scripts/codex-router-start.mjs" ||
+    devcontainer.postAttachCommand !== "node scripts/codex-router-start.mjs") {
+  throw new Error("Codespaces must start the router and Workbench at container start and attach.");
 }
 console.log("OK Codespaces configuration and private port.");
 
