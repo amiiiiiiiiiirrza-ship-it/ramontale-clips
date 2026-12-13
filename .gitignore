@@ -1,0 +1,19 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+**/auth.json
+**/credentials.json
+*.pem
+*.key
+secrets/
+
+# Local engine workspace and generated output
+RamonTale-Clips/
+.engine/
+**/node_modules/
+**/out/
+**/whisper/
+
+# Temporary and editor files
+.DS_Store

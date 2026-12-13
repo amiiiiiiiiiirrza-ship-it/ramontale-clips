@@ -55,7 +55,7 @@ if (step === "folders") {
     },
   });
   mkdirSync(join(ENGINE, "src", "shorts"), { recursive: true });
-  const version = JSON.parse(readFileSync(join(EXTENSION, ""gemini-extension.json"), "utf8")).version;
+  const version = JSON.parse(readFileSync(join(EXTENSION, "gemini-extension.json"), "utf8")).version;
   writeFileSync(join(ENGINE, ".plugin-version"), version + "\n");
   done(true, `Work folder ready at ${WORK} (engine ${version}).`);
 }
