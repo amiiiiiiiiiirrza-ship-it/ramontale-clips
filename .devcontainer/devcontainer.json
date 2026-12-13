@@ -1,5 +1,5 @@
 {
-  "name": "RamonTale-Clips — Codex + Xingchi",
+  "name": "RamonTale-Clips — Codex Workbench",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
@@ -11,15 +11,12 @@
   "remoteUser": "vscode",
   "postCreateCommand": "npm install --global @openai/codex",
   "postStartCommand": "node scripts/codex-router-start.mjs",
-  "customizations": {
-    "vscode": {
-      "extensions": [
-        "openai.chatgpt"
-      ],
-      "settings": {
-        "workbench.startupEditor": "none",
-        "terminal.integrated.defaultProfile.linux": "bash"
-      }
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": {
+      "label": "Codex Workbench",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
     }
   }
 }
