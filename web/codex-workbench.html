@@ -243,10 +243,10 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
         var part = await reader.read();
         if (part.done) break;
         buffer += decoder.decode(part.value, { stream: true });
-        var frames = buffer.split("\\n\\n");
+        var frames = buffer.split("\n\n");
         buffer = frames.pop() || "";
         frames.forEach(function (frame) {
-          var line = frame.split("\\n").find(function (x) { return x.indexOf("data: ") === 0; });
+          var line = frame.split("\n").find(function (x) { return x.indexOf("data: ") === 0; });
           if (!line) return;
           try {
             var event = JSON.parse(line.slice(6));
