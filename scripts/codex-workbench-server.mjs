@@ -6,7 +6,7 @@
  * The Codex child process deliberately does not inherit Xingchi secrets.
  */
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
+import { chmodSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -16,10 +16,14 @@ const PORT = Number(process.env.CODEX_WORKBENCH_PORT || 4173);
 const CODEX_HOME = process.env.CODEX_HOME || join(homedir(), ".codex");
 const CODEX_BIN = join(homedir(), ".local", "bin", "codex");
 const REGISTRY_PATH = join(CODEX_HOME, "xingchi-router-registry.json");
+const CATALOG_PATH = join(CODEX_HOME, "xingchi-models.json");
+const CONFIG_PATH = join(CODEX_HOME, "config.toml");
+const AUDIT_PATH = join(CODEX_HOME, "xingchi-model-audit.json");
 const HTML_PATH = join(process.cwd(), "web", "codex-workbench.html");
 const WORKSPACE = process.cwd();
 const MAX_BODY_BYTES = 64 * 1024;
 let activeChild = null;
+let auditActive = false;
 
 function readRegistry() {
   try {
@@ -71,6 +75,191 @@ function parseJsonLines(chunk, carry, callback) {
   return rest;
 }
 
+
+function safeDiagnostic(value) {
+  return String(value || "")
+    .replace(/sk-[A-Za-z0-9_-]{8,}/g, "[REDACTED]")
+    .replace(/Bearer\\s+\\S+/gi, "Bearer [REDACTED]")
+    .slice(0, 1200);
+}
+
+function runModelProbe(model) {
+  return new Promise((resolve) => {
+    const args = [
+      "--ask-for-approval", "never",
+      "exec",
+      "--ephemeral",
+      "--json",
+      "--cd", WORKSPACE,
+      "--model", model.slug,
+      "--sandbox", "read-only",
+      "--trust",
+      "Reply with exactly OK. Do not use tools, run commands, or access project files."
+    ];
+    const childEnv = { ...process.env };
+    delete childEnv.XINGCHI_API_KEY;
+    delete childEnv.XINGCHI_API_KEY_2;
+    delete childEnv.OPENAI_API_KEY;
+    delete childEnv.CODEX_API_KEY;
+
+    let carry = "";
+    let stderr = "";
+    let sawMessage = false;
+    let sawCompleted = false;
+    let eventError = "";
+    let finished = false;
+    let timedOut = false;
+    let timer;
+
+    const finish = (result) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      resolve(result);
+    };
+
+    const child = spawn(CODEX_BIN, args, {
+      cwd: WORKSPACE,
+      env: childEnv,
+      stdio: ["ignore", "pipe", "pipe"]
+    });
+
+    child.stdout.setEncoding("utf8");
+    child.stdout.on("data", (chunk) => {
+      carry = parseJsonLines(chunk, carry, (event) => {
+        if (event.type === "item.completed" && event.item?.type === "agent_message" &&
+            typeof event.item.text === "string" && event.item.text.trim()) {
+          sawMessage = true;
+        }
+        if (event.type === "turn.completed") sawCompleted = true;
+        if (event.type === "turn.failed" || event.type === "error" || event.type === "codex.error") {
+          eventError = event.message || event.error?.message || eventError || event.type;
+        }
+      });
+    });
+
+    child.stderr.setEncoding("utf8");
+    child.stderr.on("data", (chunk) => {
+      stderr = (stderr + chunk).slice(-6000);
+    });
+
+    child.on("error", (error) => {
+      finish({
+        status: "inconclusive",
+        permanent: false,
+        reason: safeDiagnostic("Codex process error: " + (error.code || error.message))
+      });
+    });
+
+    child.on("close", (code) => {
+      if (carry.trim()) {
+        try {
+          const event = JSON.parse(carry);
+          if (event.type === "turn.completed") sawCompleted = true;
+          if (event.type === "item.completed" && event.item?.type === "agent_message" &&
+              typeof event.item.text === "string" && event.item.text.trim()) sawMessage = true;
+          if (event.type === "turn.failed" || event.type === "error") {
+            eventError = event.message || event.error?.message || eventError || event.type;
+          }
+        } catch {}
+      }
+      const diagnostic = safeDiagnostic(eventError || stderr || (timedOut ? "Timed out after 35 seconds." : "Codex did not complete a response."));
+      if (!timedOut && code === 0 && sawCompleted && sawMessage) {
+        finish({ status: "passed", permanent: false, reason: "" });
+        return;
+      }
+      const permanent = /(model_not_found|not supported by any configured account|unknown model|invalid model|model.{0,40}(retired|disabled|unavailable))/i.test(diagnostic);
+      finish({
+        status: permanent ? "failed_permanent" : "inconclusive",
+        permanent,
+        reason: diagnostic || ("Codex exit code " + code)
+      });
+    });
+
+    timer = setTimeout(() => {
+      timedOut = true;
+      try { child.kill("SIGTERM"); } catch {}
+      setTimeout(() => {
+        if (!finished) {
+          try { child.kill("SIGKILL"); } catch {}
+          finish({ status: "inconclusive", permanent: false, reason: "Timed out after 35 seconds." });
+        }
+      }, 1200);
+    }, 35000);
+  });
+}
+
+function makeCodexCatalogEntry(item, index) {
+  return {
+    slug: item.slug,
+    display_name: item.displayName,
+    description: "Xingchi API " + item.keyLabel + "; upstream model: " + item.upstreamModelId,
+    base_instructions: "You are a coding assistant working in the user's repository. Use available tools carefully and preserve existing project instructions.",
+    supported_reasoning_levels: [],
+    shell_type: "shell_command",
+    visibility: "list",
+    supported_in_api: true,
+    priority: index,
+    support_verbosity: false,
+    truncation_policy: { mode: "tokens", limit: 12000 },
+    experimental_supported_tools: []
+  };
+}
+
+function writePrivateJson(path, value) {
+  const temporaryPath = path + ".tmp";
+  writeFileSync(temporaryPath, JSON.stringify(value, null, 2) + "\\n", { mode: 0o600 });
+  renameSync(temporaryPath, path);
+  chmodSync(path, 0o600);
+}
+
+function applyAuditResults(registry, results) {
+  const kept = [];
+  const removed = [];
+  const protectedGroups = [];
+  const labels = [...new Set(registry.models.map((item) => item.keyLabel))];
+
+  for (const label of labels) {
+    const group = registry.models.filter((item) => item.keyLabel === label);
+    const groupResults = results.filter((item) => item.keyLabel === label);
+    const passCount = groupResults.filter((item) => item.status === "passed").length;
+
+    // Never wipe a whole key group because a provider, key, or proxy is broken.
+    if (passCount === 0) {
+      kept.push(...group);
+      protectedGroups.push(label);
+      continue;
+    }
+
+    const removable = new Set(
+      groupResults.filter((item) => item.status === "failed_permanent").map((item) => item.slug)
+    );
+    for (const item of group) {
+      if (removable.has(item.slug)) removed.push(item);
+      else kept.push(item);
+    }
+  }
+
+  if (kept.length) {
+    const preferred = kept.find((item) => item.keyLabel === "Key 1" && item.upstreamModelId === "gpt-6.1-sol") || kept[0];
+    writePrivateJson(CATALOG_PATH, { models: kept.map(makeCodexCatalogEntry) });
+    writePrivateJson(REGISTRY_PATH, { ...registry, models: kept });
+
+    if (existsSync(CONFIG_PATH)) {
+      let config = readFileSync(CONFIG_PATH, "utf8");
+      const modelLine = "model = " + JSON.stringify(preferred.slug);
+      if (/^model\\s*=.*$/m.test(config)) config = config.replace(/^model\\s*=.*$/m, modelLine);
+      else config = modelLine + "\\n" + config;
+      const temporaryPath = CONFIG_PATH + ".tmp";
+      writeFileSync(temporaryPath, config, { mode: 0o600 });
+      renameSync(temporaryPath, CONFIG_PATH);
+      chmodSync(CONFIG_PATH, 0o600);
+    }
+  }
+
+  return { kept, removed, protectedGroups };
+}
+
 const server = createServer(async (req, res) => {
   const url = new URL(req.url || "/", "http://" + HOST + ":" + PORT);
 
@@ -110,7 +299,7 @@ const server = createServer(async (req, res) => {
       models: registry.models.length,
       configuredKeys,
       routerReady,
-      busy: Boolean(activeChild)
+      busy: Boolean(activeChild) || auditActive
     });
     return;
   }
@@ -128,8 +317,90 @@ const server = createServer(async (req, res) => {
     return;
   }
 
+
+  if (req.method === "POST" && url.pathname === "/api/audit") {
+    if (activeChild || auditActive) {
+      json(res, 409, { error: "Wait until the current Codex operation finishes." });
+      return;
+    }
+
+    const registry = readRegistry();
+    if (!registry.models.length) {
+      json(res, 409, { error: "There are no models to test." });
+      return;
+    }
+
+    auditActive = true;
+    res.writeHead(200, {
+      "content-type": "text/event-stream; charset=utf-8",
+      "cache-control": "no-cache, no-transform",
+      "connection": "keep-alive",
+      "x-accel-buffering": "no"
+    });
+    res.flushHeaders?.();
+
+    const results = new Array(registry.models.length);
+    let nextIndex = 0;
+    let completed = 0;
+    const worker = async () => {
+      while (true) {
+        const index = nextIndex++;
+        if (index >= registry.models.length) return;
+        const model = registry.models[index];
+        let result;
+        try {
+          result = await runModelProbe(model);
+        } catch (error) {
+          result = { status: "inconclusive", permanent: false, reason: safeDiagnostic(error.message) };
+        }
+        results[index] = {
+          slug: model.slug,
+          keyLabel: model.keyLabel,
+          displayName: model.displayName,
+          status: result.status,
+          reason: result.reason
+        };
+        completed++;
+        sse(res, {
+          type: "audit.progress",
+          completed,
+          total: registry.models.length,
+          model: model.displayName,
+          keyLabel: model.keyLabel,
+          status: result.status
+        });
+      }
+    };
+
+    try {
+      await Promise.all(Array.from(
+        { length: Math.min(3, registry.models.length) },
+        () => worker()
+      ));
+
+      const applied = applyAuditResults(registry, results);
+      const summary = {
+        type: "audit.completed",
+        total: registry.models.length,
+        passed: results.filter((item) => item.status === "passed").length,
+        removed: applied.removed.length,
+        kept: applied.kept.length,
+        inconclusive: results.filter((item) => item.status === "inconclusive").length,
+        protectedGroups: applied.protectedGroups
+      };
+      writePrivateJson(AUDIT_PATH, { checkedAt: new Date().toISOString(), summary, results });
+      sse(res, summary);
+    } catch (error) {
+      sse(res, { type: "audit.error", message: safeDiagnostic(error.message || error) });
+    } finally {
+      auditActive = false;
+      res.end();
+    }
+    return;
+  }
+
   if (req.method === "POST" && url.pathname === "/api/chat") {
-    if (activeChild) {
+    if (activeChild || auditActive) {
       json(res, 409, { error: "A Codex run is already active." });
       return;
     }
