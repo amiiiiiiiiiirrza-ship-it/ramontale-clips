@@ -229,6 +229,7 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
     setStatus("در حال آزمون واقعی مدل‌ها با Codex…", true);
 
     var finalSummary = null;
+    var firstFailure = "";
     try {
       var response = await fetch("/api/audit", { method: "POST" });
       if (!response.ok) {
@@ -253,7 +254,9 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
             if (event.type === "audit.progress") {
               var state = event.status === "passed" ? "سالم" :
                 event.status === "failed_permanent" ? "ناسازگار" : "نامشخص";
-              setStatus(event.completed + " از " + event.total + " · " + event.model + " · " + state, true);
+              if (event.status !== "passed" && !firstFailure && event.reason) firstFailure = event.reason;
+              var detail = event.status !== "passed" && event.reason ? " · " + event.reason.slice(0, 100) : "";
+              setStatus(event.completed + " از " + event.total + " · " + event.model + " · " + state + detail, true);
             } else if (event.type === "audit.completed") {
               finalSummary = event;
             } else if (event.type === "audit.error") {
@@ -293,7 +296,7 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
         setStatus(
           "بررسی تمام شد: " + finalSummary.passed + " سالم، " +
           finalSummary.removed + " حذف، " + finalSummary.inconclusive +
-          " نامشخص" + protectedTextFinal,
+          " نامشخص" + protectedTextFinal + (firstFailure ? " · نمونه خطا: " + firstFailure.slice(0, 120) : ""),
           true
         );
       }
