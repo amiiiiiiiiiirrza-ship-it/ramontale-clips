@@ -91,6 +91,7 @@ const server = createServer(async (req, res) => {
   if (req.method === "GET" && url.pathname === "/api/health") {
     const registry = readRegistry();
     json(res, 200, {
+      service: "codex-workbench",
       ok: registry.models.length > 0,
       provider: "Xingchi",
       models: registry.models.length,
@@ -152,6 +153,7 @@ const server = createServer(async (req, res) => {
       "--model", model,
       "--sandbox", "workspace-write",
       "--ask-for-approval", "never",
+      "--trust",
       "--config", "sandbox_workspace_write.network_access=true"
     ];
     const args = threadId
@@ -169,6 +171,8 @@ const server = createServer(async (req, res) => {
     const childEnv = { ...process.env };
     delete childEnv.XINGCHI_API_KEY;
     delete childEnv.XINGCHI_API_KEY_2;
+    delete childEnv.OPENAI_API_KEY;
+    delete childEnv.CODEX_API_KEY;
 
     const child = spawn("codex", args, {
       cwd: WORKSPACE,
