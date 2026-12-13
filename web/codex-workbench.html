@@ -261,7 +261,7 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
     var selected = modelSelect.selectedOptions[0];
     addMessage("user", message, "شما · " + (selected ? selected.textContent : model));
     promptEl.value = "";
-    currentAssistant = addMessage("assistant", "در حال شروع Codex…", "Codex");
+    currentAssistant = addMessage("assistant", "", "Codex");
     activityNode = null;
     setBusy(true);
     setStatus("در حال ارسال درخواست…", true);
