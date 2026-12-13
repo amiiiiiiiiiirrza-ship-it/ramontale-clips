@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
  * Browser workbench for Codex CLI.
- * Keep the Codespaces forwarded port PRIVATE.
+ * Keep the GitHub Codespaces forwarded port PRIVATE.
+ *
+ * The Codex child process deliberately does not inherit Xingchi secrets.
  */
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
@@ -50,12 +52,12 @@ async function bodyJson(req) {
 
 function sse(res, event) {
   if (res.destroyed || res.writableEnded) return;
-  res.write(\`data: \${JSON.stringify(event)}\\n\\n\`);
+  res.write("data: " + JSON.stringify(event) + "\n\n");
 }
 
 function parseJsonLines(chunk, carry, callback) {
   const combined = carry + chunk;
-  const lines = combined.split(/\\r?\\n/);
+  const lines = combined.split(/\r?\n/);
   const rest = lines.pop() || "";
   for (const line of lines) {
     if (!line.trim()) continue;
@@ -69,7 +71,7 @@ function parseJsonLines(chunk, carry, callback) {
 }
 
 const server = createServer(async (req, res) => {
-  const url = new URL(req.url || "/", \`http://\${HOST}:\${PORT}\`);
+  const url = new URL(req.url || "/", "http://" + HOST + ":" + PORT);
 
   if (req.method === "GET" && url.pathname === "/") {
     try {
@@ -164,25 +166,28 @@ const server = createServer(async (req, res) => {
     });
     res.flushHeaders?.();
 
+    const childEnv = { ...process.env };
+    delete childEnv.XINGCHI_API_KEY;
+    delete childEnv.XINGCHI_API_KEY_2;
+
     const child = spawn("codex", args, {
       cwd: WORKSPACE,
-      env: process.env,
+      env: childEnv,
       stdio: ["ignore", "pipe", "pipe"]
     });
     activeChild = child;
 
     let stdoutCarry = "";
-    let stderrBuffer = "";
+    let stderrSeen = false;
 
     child.stdout.setEncoding("utf8");
     child.stdout.on("data", (chunk) => {
       stdoutCarry = parseJsonLines(chunk, stdoutCarry, (event) => sse(res, event));
     });
 
-    child.stderr.setEncoding("utf8");
-    child.stderr.on("data", (chunk) => {
-      stderrBuffer = (stderrBuffer + chunk).slice(-6000);
-      sse(res, { type: "codex.stderr", text: chunk });
+    child.stderr.on("data", () => {
+      // Do not forward raw diagnostics; they may contain sensitive process details.
+      stderrSeen = true;
     });
 
     child.on("error", () => {
@@ -199,12 +204,15 @@ const server = createServer(async (req, res) => {
           sse(res, { type: "codex.output", text: stdoutCarry });
         }
       }
-      sse(res, { type: "codex.process_exit", exit_code: code, stderr: stderrBuffer.slice(-2000) });
+      sse(res, {
+        type: "codex.process_exit",
+        exit_code: code,
+        diagnostics_available: stderrSeen
+      });
       if (activeChild === child) activeChild = null;
       res.end();
     });
 
-    // If the browser tab closes, Codex continues running; the process is not killed.
     return;
   }
 
@@ -212,10 +220,10 @@ const server = createServer(async (req, res) => {
 });
 
 server.on("error", (error) => {
-  console.error(\`Codex Workbench failed to start: \${error.code || "SERVER_ERROR"}\`);
+  console.error("Codex Workbench failed to start: " + (error.code || "SERVER_ERROR"));
   process.exitCode = 1;
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(\`Codex Workbench listening on port \${PORT}\`);
+  console.log("Codex Workbench listening on port " + PORT);
 });
