@@ -79,7 +79,7 @@ function parseJsonLines(chunk, carry, callback) {
 function safeDiagnostic(value) {
   return String(value || "")
     .replace(/sk-[A-Za-z0-9_-]{8,}/g, "[REDACTED]")
-    .replace(/Bearer\s+\\S+/gi, "Bearer [REDACTED]")
+    .replace(/Bearer\s+\S+/gi, "Bearer [REDACTED]")
     .slice(0, 1200);
 }
 
