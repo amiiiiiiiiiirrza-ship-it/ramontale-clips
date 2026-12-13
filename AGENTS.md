@@ -11,15 +11,32 @@ This repository contains RamonTale-Clips: a Remotion + React Three Fiber engine 
 - Always create/update the storyboard before writing scene code. Verify TypeScript and create a contact sheet before rendering.
 - Keep output at 1080x1920, 30 fps unless the user explicitly changes it.
 
-## Execution and safety
-- Codespaces installs the official Codex VS Code extension and Codex CLI from .devcontainer/devcontainer.json.
-- The local Xingchi router is started by scripts/codex-router-start.mjs; it reads XINGCHI_API_KEY and XINGCHI_API_KEY_2 from environment variables.
-- The router binds only to 127.0.0.1, maps model aliases to one of the two Xingchi keys, and forwards Responses API requests. Never expose or port-forward its listener.
-- The model catalog and router registry are stored under ~/.codex/, outside Git. They contain model IDs and environment-variable names only, never key values.
-- Check prerequisites with node scripts/check-tools.mjs --work "$HOME/RamonTale-Clips" before engine setup or rendering.
-- Do not install engine dependencies, download Chromium/Whisper, or start a render until the user has asked for setup or a video.
-- Keep user work in existing shorts and assets. Never overwrite user-created files during setup.
-- Do not put API keys, tokens, credentials, or secret values in source files, commits, logs, screenshots, or prompts. Never print environment variable values.
+## Execution environment
+- GitHub Codespaces runs Codex CLI and the browser-based Codex Workbench.
+- The private forwarded port is 4173. Never change its visibility to Public.
+- The Codespaces startup script discovers models from XINGCHI_API_KEY and XINGCHI_API_KEY_2, builds one Codex model catalog, and starts the local Xingchi router.
+- The browser Workbench sends requests to Codex CLI. The router runs under the dedicated system account xingchi-proxy; API keys are passed to it through a one-time stdin pipe and remain in its memory.
+- Codex CLI and its shell subprocesses do not receive either Xingchi API key in their environment.
+- The router listens only on 127.0.0.1:48721 and must never be forwarded to the public internet.
+- The generated model catalog and router registry live under ~/.codex/ and /run/xingchi-router/, not in Git. They contain model IDs and environment-variable names only, never key values.
+
+## Production workflow
+- The default work folder for Codex is the current repository. Keep generated content inside the repository or a dedicated ignored work folder.
+- Before engine setup or rendering, run the read-only check:
+  node scripts/check-tools.mjs --work .work/RamonTale-Clips
+- If setup is needed, explain the downloads and ask before running the relevant setup steps. The installer steps are folders, npm, browser, and speech; run one at a time and verify each result with --work .work/RamonTale-Clips.
+- Preserve the original approval gates: user chooses style/language, approves the script, supplies voiceover, then the agent prepares assets, word timings, storyboard, scenes, contact sheet, render, and delivery.
+- Never guess word timings. Use the transcription script.
+- Never render before checking the contact sheet.
+- Use only existing engine components/props unless a missing reusable asset has been designed, added to the kit, tested, and documented.
+- Never invent an output path or claim success without checking that the file exists.
+
+## Credentials and safety
+- Never ask the user to paste a key into chat or a terminal command.
+- Store credentials only as GitHub Codespaces secrets named XINGCHI_API_KEY and XINGCHI_API_KEY_2.
+- Never print environment variables, API headers, or key values.
+- Do not expose the router port or run the router under the Codespaces user account.
+- Do not commit .env files, Codex credentials, model catalog, render output, downloaded models, generated voice files, or temporary uploads.
 - If an operation could consume paid API credits or substantial cloud compute, state that before running it.
 
 ## Git practice
