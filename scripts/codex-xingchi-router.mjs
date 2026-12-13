@@ -182,6 +182,12 @@ const server = createServer(async (req, res) => {
       "content-type": "application/json",
       accept: req.headers.accept || "text/event-stream, application/json"
     };
+    if (typeof req.headers["x-openai-actor-authorization"] === "string") {
+      headers["x-openai-actor-authorization"] = req.headers["x-openai-actor-authorization"];
+    }
+    if (typeof req.headers["user-agent"] === "string") {
+      headers["user-agent"] = req.headers["user-agent"];
+    }
     if (typeof req.headers["openai-beta"] === "string") {
       headers["openai-beta"] = req.headers["openai-beta"];
     }
