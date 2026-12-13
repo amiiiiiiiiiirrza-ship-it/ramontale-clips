@@ -8,7 +8,7 @@
  *
  * API key values are used in memory only. They are never written or printed.
  */
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import {
   chmodSync,
   existsSync,
@@ -28,6 +28,8 @@ const CODEX_HOME = process.env.CODEX_HOME || join(homedir(), ".codex");
 const CONFIG_PATH = join(CODEX_HOME, "config.toml");
 const CATALOG_PATH = join(CODEX_HOME, "xingchi-models.json");
 const REGISTRY_PATH = join(CODEX_HOME, "xingchi-router-registry.json");
+const ROUTER_RUNTIME_DIR = "/run/xingchi-router";
+const ROUTER_RUNTIME_REGISTRY = join(ROUTER_RUNTIME_DIR, "registry.json");
 const ROUTER_PATH = join(process.cwd(), "scripts", "codex-xingchi-router.mjs");
 const WORKBENCH_PATH = join(process.cwd(), "scripts", "codex-workbench-server.mjs");
 
@@ -185,6 +187,66 @@ async function waitForService(url, expectedName) {
   return null;
 }
 
+function startRouterWithSecrets() {
+  const setup = spawnSync("sudo", [
+    "-n", "install", "-d",
+    "-o", "xingchi-proxy",
+    "-g", "xingchi-proxy",
+    "-m", "700",
+    ROUTER_RUNTIME_DIR
+  ], { stdio: "ignore" });
+
+  if (setup.status !== 0) {
+    console.error("The dedicated Xingchi router account is missing. Rebuild the Codespace after applying the repository devcontainer configuration.");
+    return false;
+  }
+
+  const registryCopy = spawnSync("sudo", [
+    "-n", "install",
+    "-o", "xingchi-proxy",
+    "-g", "xingchi-proxy",
+    "-m", "600",
+    REGISTRY_PATH,
+    ROUTER_RUNTIME_REGISTRY
+  ], { stdio: "ignore" });
+
+  if (registryCopy.status !== 0) {
+    console.error("Could not prepare the isolated Xingchi router registry.");
+    return false;
+  }
+
+  const routerEnv = {
+    PATH: process.env.PATH || "/usr/local/bin:/usr/bin:/bin",
+    HOME: "/nonexistent",
+    ROUTER_REGISTRY_PATH: ROUTER_RUNTIME_REGISTRY,
+    XINGCHI_ROUTER_PORT: String(ROUTER_PORT)
+  };
+
+  const child = spawn("sudo", [
+    "-n", "-u", "xingchi-proxy",
+    process.execPath,
+    ROUTER_PATH
+  ], {
+    cwd: process.cwd(),
+    env: routerEnv,
+    detached: true,
+    stdio: ["pipe", "ignore", "ignore"]
+  });
+
+  child.on("error", (error) => {
+    console.error("Could not start the isolated Xingchi router: " + (error.code || "PROCESS_ERROR"));
+  });
+
+  const keyMaterial = JSON.stringify({
+    key1: process.env.XINGCHI_API_KEY || "",
+    key2: process.env.XINGCHI_API_KEY_2 || ""
+  });
+
+  child.stdin.end(keyMaterial);
+  child.unref();
+  return true;
+}
+
 function startDetached(scriptPath, env) {
   const child = spawn(process.execPath, [scriptPath], {
     cwd: process.cwd(),
@@ -257,7 +319,7 @@ if (discovered.length) {
 
 const routerHealthUrl = "http://" + HOST + ":" + ROUTER_PORT + "/health";
 if (!(await waitForService(routerHealthUrl, "codex-xingchi-router"))) {
-  startDetached(ROUTER_PATH, process.env);
+  startRouterWithSecrets();
 }
 const routerHealth = await waitForService(routerHealthUrl, "codex-xingchi-router");
 
