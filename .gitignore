@@ -17,3 +17,8 @@ RamonTale-Clips/
 
 # Temporary and editor files
 .DS_Store
+
+# Generated local OpenCode configuration (contains provider/model list, no secrets)
+opencode.json
+opencode.json.backup
+opencode.json.tmp
