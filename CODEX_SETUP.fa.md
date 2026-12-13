@@ -1,29 +1,30 @@
-# راه‌اندازی Codex برای RamonTale-Clips
+# راه‌اندازی Codex و دو کلید Xingchi برای RamonTale-Clips
 
-این پروژه اکنون یک ورودی اختصاصی برای Codex دارد. برای استفاده از آن، Codex CLI باید داخل محیط Codespaces نصب شود.
+این مخزن برای استفاده از Codex CLI و دو کلید متعلق به یک ارائه‌دهنده، یعنی Xingchi، آماده شده است.
 
-## ۱. کلیدها
+## ۱. کلیدهای API
 
-کلیدها را داخل Git، فایل‌های پروژه یا این سند قرار ندهید.
+مقادیر کلیدها را داخل Git، فایل پروژه، دستور ترمینال یا گفتگو قرار ندهید. کلیدهایی که قبلاً در گفتگو منتشر شده‌اند را در پنل Xingchi باطل و جایگزین کنید.
 
-در GitHub، از مسیر **Settings → Codespaces → Codespaces secrets** دو Secret بسازید:
-- `OPENAI_API_KEY`: فقط اگر کلید اول واقعاً از OpenAI Platform صادر شده است.
-- `XINGCHI_API_KEY`: کلید Xingchi.
+در GitHub از مسیر **Settings → Codespaces → Codespaces secrets** دو Secret بسازید و دسترسی هر دو را به مخزن `amiiiiiiiiiirrza-ship-it/ramontale-clips` بدهید:
 
-برای هر دو Secret دسترسی مخزن `amiiiiiiiiiirrza-ship-it/ramontale-clips` را فعال کنید. بعد از ساخت یا تغییر Secret، Codespace را Stop و دوباره Start کنید تا متغیرها بارگذاری شوند.
+| Secret name | کاربرد |
+|---|---|
+| `XINGCHI_API_KEY` | کلید اول Xingchi |
+| `XINGCHI_API_KEY_2` | کلید دوم Xingchi |
 
-اگر کلید اول متعلق به سرویس دیگری است، آن را با نام `OPENAI_API_KEY` ثبت نکنید؛ ابتدا باید ارائه‌دهنده و آدرس API آن مشخص شود.
+بعد از ساخت یا تغییر Secretها، Codespace را Stop و دوباره Start کنید تا متغیرها بارگذاری شوند.
 
-## ۲. نصب Codex CLI در Codespaces
+## ۲. نصب Codex CLI
 
-در ترمینال Codespace اجرا کنید:
+در ترمینال Codespaces اجرا کنید:
 
 ```bash
 npm install -g @openai/codex
 codex --version
 ```
 
-## ۳. ساخت پروفایل‌ها
+## ۳. ساخت دو پروفایل Codex
 
 از ریشه مخزن اجرا کنید:
 
@@ -31,31 +32,39 @@ codex --version
 node scripts/setup-codex-profiles.mjs
 ```
 
-این اسکریپت فقط دو فایل پیکربندی بدون رمز در `~/.codex/` می‌سازد و فایل موجود را بازنویسی نمی‌کند.
+این اسکریپت دو فایل بدون رمز در `~/.codex/` می‌سازد. هیچ‌کدام از کلیدها در فایل تنظیمات ذخیره نمی‌شوند.
 
-## ۴. ورود به OpenAI و اجرای Codex
+## ۴. مشاهده تمام مدل‌های قابل دسترس هر کلید
 
-اگر `OPENAI_API_KEY` از OpenAI Platform است، آن را بدون نمایش در ترمینال به Codex معرفی کنید:
-
-```bash
-test -n "$OPENAI_API_KEY" && printf '%s' "$OPENAI_API_KEY" | codex login --with-api-key
-codex --profile ramontale-openai
-```
-
-## ۵. اجرای پروفایل Xingchi
-
-برای استفاده از کلید Xingchi:
+اجرا کنید:
 
 ```bash
-test -n "$XINGCHI_API_KEY" && codex --profile ramontale-xingchi
+node scripts/list-xingchi-models.mjs
 ```
 
-پروفایل Xingchi از Responses API استفاده می‌کند و WebSocket را غیرفعال می‌کند. سازگاری واقعی سرویس باید با یک درخواست آزمایشی تأیید شود.
+این اسکریپت فقط درخواست خواندنی `GET /v1/models` می‌فرستد و فقط شناسه مدل‌ها و کد وضعیت را نمایش می‌دهد؛ کلید یا متن خام پاسخ را چاپ نمی‌کند.
 
-## نکته درباره فایل‌های تنظیمات
+Codex نیز برای ارائه‌دهنده سفارشی، فهرست مدل‌ها را به‌صورت پویا از مسیر `/models` دریافت می‌کند. بنابراین مدل‌ها را لازم نیست به‌صورت دستی در فایل تنظیمات فهرست کنیم.
 
-تنظیم ارائه‌دهنده و احراز هویت Codex در سطح کاربر و در `~/.codex/` قرار می‌گیرد. Codex این تنظیمات را از `.codex/config.toml` داخل مخزن نمی‌پذیرد. فایل‌های پروفایل این راهنما در فضای کاربر ذخیره می‌شوند، نه در Git.
+## ۵. اجرای Codex با هر کلید
 
-## ۶. خطای نصب‌کننده
+برای کلید اول:
 
-در نسخه فعلی، خطای نحوی مسیر `gemini-extension.json` در `scripts/init-workspace.mjs` اصلاح شده است. این اصلاح مستقل از Codex است و نصب موتور را نیز ممکن می‌کند.
+```bash
+codex --profile ramontale-xingchi
+```
+
+برای کلید دوم:
+
+```bash
+codex --profile ramontale-xingchi-2
+```
+
+هر پروفایل از همان سرویس Xingchi و Responses API استفاده می‌کند، اما کلید محیطی جداگانه دارد. فهرست مدل‌ها می‌تواند برای هر کلید متفاوت باشد.
+
+## نکات
+
+- مدل‌ها به شکل فایل روی Codespaces نصب نمی‌شوند؛ شناسه‌های قابل استفاده از کاتالوگ API دریافت می‌شوند.
+- این بررسی کاتالوگ، تولید پاسخ مدل را انجام نمی‌دهد.
+- پشتیبانی واقعی هر مدل از Responses API باید با درخواست آزمایشی تأیید شود.
+- تنظیمات Codex در سطح کاربر و در `~/.codex/` قرار دارد، نه داخل `.codex/config.toml` مخزن.
