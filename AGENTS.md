@@ -14,7 +14,7 @@ This repository contains RamonTale-Clips: a Remotion + React Three Fiber engine 
 ## Execution and safety
 - Check prerequisites with `node scripts/check-tools.mjs --work "$HOME/RamonTale-Clips"` before setup or rendering.
 - Do not install dependencies, download Chromium/Whisper, or start a render until the user has asked for setup or a video.
-- The intended work directory is `$HOME/RamonTale-Clips`; the extension/repository directory is the current Git checkout.
+- The intended work folder is `$HOME/RamonTale-Clips`; the extension/repository directory is the current Git checkout.
 - Keep user work in existing shorts and assets. Never overwrite user-created files during setup.
 - Do not put API keys, tokens, credentials, or secret values in source files, commits, logs, screenshots, or prompts. Read credentials only from environment variables or a secret manager.
 - Never print environment variable values. A presence check is acceptable.
