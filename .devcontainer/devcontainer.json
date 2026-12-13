@@ -9,7 +9,7 @@
     }
   },
   "remoteUser": "vscode",
-  "postCreateCommand": "sudo useradd --system --no-create-home --shell /usr/sbin/nologin xingchi-proxy 2>/dev/null || true; node scripts/check-codex-workbench.mjs && sudo npm install --global @openai/codex && codex --version",
+  "postCreateCommand": "sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin xingchi-proxy 2>/dev/null || true; node scripts/check-codex-workbench.mjs && sudo npm install --global @openai/codex && codex --version",
   "postStartCommand": "node scripts/codex-router-start.mjs",
   "postAttachCommand": "node scripts/codex-router-start.mjs",
   "forwardPorts": [
