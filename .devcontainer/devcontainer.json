@@ -9,7 +9,7 @@
     }
   },
   "remoteUser": "vscode",
-  "postCreateCommand": "npm install --global @openai/codex",
+  "postCreateCommand": "sudo useradd --system --no-create-home --shell /usr/sbin/nologin xingchi-proxy 2>/dev/null || true; sudo npm install --global @openai/codex",
   "postStartCommand": "node scripts/codex-router-start.mjs",
   "forwardPorts": [4173],
   "portsAttributes": {
