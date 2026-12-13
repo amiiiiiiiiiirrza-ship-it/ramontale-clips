@@ -16,8 +16,24 @@ const HOST = "127.0.0.1";
 const PORT = Number(process.env.XINGCHI_ROUTER_PORT || 48721);
 const UPSTREAM_BASE = "https://api.xingchiapi.com/v1";
 const CODEX_HOME = process.env.CODEX_HOME || join(homedir(), ".codex");
-const REGISTRY_PATH = join(CODEX_HOME, "xingchi-router-registry.json");
+const REGISTRY_PATH = process.env.ROUTER_REGISTRY_PATH || join(CODEX_HOME, "xingchi-router-registry.json");
 const MAX_BODY_BYTES = 64 * 1024 * 1024;
+
+async function readKeyMaterial() {
+  const chunks = [];
+  for await (const chunk of process.stdin) chunks.push(chunk);
+  try {
+    const value = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    return {
+      key1: typeof value.key1 === "string" ? value.key1 : "",
+      key2: typeof value.key2 === "string" ? value.key2 : ""
+    };
+  } catch {
+    return { key1: "", key2: "" };
+  }
+}
+
+const keyMaterial = await readKeyMaterial();
 
 function readRegistry() {
   try {
@@ -144,7 +160,7 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  const apiKey = process.env[route.envName];
+  const apiKey = route.envName === "XINGCHI_API_KEY" ? keyMaterial.key1 : keyMaterial.key2;
   if (!apiKey) {
     sendJson(res, 503, {
       error: { message: `The Codespaces secret ${route.envName} is missing. Add it and restart the Codespace.` }
