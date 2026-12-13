@@ -165,6 +165,7 @@ function mergeCodexConfig(existing, defaultModel) {
     "base_url = " + tomlString("http://" + HOST + ":" + ROUTER_PORT + "/v1"),
     'wire_api = "responses"',
     "requires_openai_auth = false",
+    'http_headers = { "x-openai-actor-authorization" = "local-image-extension" }',
     "supports_websockets = false",
     "request_max_retries = 2",
     "stream_max_retries = 3",
