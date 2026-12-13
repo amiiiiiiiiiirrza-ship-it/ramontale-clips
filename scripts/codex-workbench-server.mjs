@@ -79,7 +79,7 @@ function parseJsonLines(chunk, carry, callback) {
 function safeDiagnostic(value) {
   return String(value || "")
     .replace(/sk-[A-Za-z0-9_-]{8,}/g, "[REDACTED]")
-    .replace(/Bearer\\s+\\S+/gi, "Bearer [REDACTED]")
+    .replace(/Bearer\s+\\S+/gi, "Bearer [REDACTED]")
     .slice(0, 1200);
 }
 
@@ -208,7 +208,7 @@ function makeCodexCatalogEntry(item, index) {
 
 function writePrivateJson(path, value) {
   const temporaryPath = path + ".tmp";
-  writeFileSync(temporaryPath, JSON.stringify(value, null, 2) + "\\n", { mode: 0o600 });
+  writeFileSync(temporaryPath, JSON.stringify(value, null, 2) + "\n", { mode: 0o600 });
   renameSync(temporaryPath, path);
   chmodSync(path, 0o600);
 }
@@ -248,8 +248,8 @@ function applyAuditResults(registry, results) {
     if (existsSync(CONFIG_PATH)) {
       let config = readFileSync(CONFIG_PATH, "utf8");
       const modelLine = "model = " + JSON.stringify(preferred.slug);
-      if (/^model\\s*=.*$/m.test(config)) config = config.replace(/^model\\s*=.*$/m, modelLine);
-      else config = modelLine + "\\n" + config;
+      if (/^model\s*=.*$/m.test(config)) config = config.replace(/^model\s*=.*$/m, modelLine);
+      else config = modelLine + "\n" + config;
       const temporaryPath = CONFIG_PATH + ".tmp";
       writeFileSync(temporaryPath, config, { mode: 0o600 });
       renameSync(temporaryPath, CONFIG_PATH);
