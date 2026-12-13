@@ -21,3 +21,7 @@ jobs:
           node-version: 24
       - name: Validate Workbench scripts and Codespaces configuration
         run: node scripts/check-codex-workbench.mjs
+      - name: Install and verify Codex CLI
+        run: |
+          npm install --global @openai/codex
+          codex --version
