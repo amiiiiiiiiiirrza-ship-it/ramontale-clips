@@ -166,13 +166,13 @@ const server = createServer(async (req, res) => {
       "--cd", WORKSPACE,
       "--model", model,
       "--sandbox", "workspace-write",
-      "--ask-for-approval", "never",
       "--trust",
       "--config", "sandbox_workspace_write.network_access=true"
     ];
+    // Codex treats --ask-for-approval as a global CLI option; place it before "exec".
     const args = threadId
-      ? ["exec", "resume", threadId, ...sharedFlags, message]
-      : ["exec", ...sharedFlags, message];
+      ? ["--ask-for-approval", "never", "exec", "resume", threadId, ...sharedFlags, message]
+      : ["--ask-for-approval", "never", "exec", ...sharedFlags, message];
 
     res.writeHead(200, {
       "content-type": "text/event-stream; charset=utf-8",
