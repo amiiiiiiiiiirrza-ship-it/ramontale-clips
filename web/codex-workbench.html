@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex Workbench · RamonTale</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#111722;--panel2:#161e2b;--line:#283447;--text:#e7edf5;--muted:#91a0b5;--accent:#9ba9ff;--accent2:#6379ee;--green:#57c99b;--red:#ff7f87}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 600px at 50% -150px,#1b2740 0%,transparent 65%),var(--bg);color:var(--text);font:15px/1.8 Tahoma,Arial,sans-serif}
+.shell{max-width:1120px;min-height:100vh;margin:auto;padding:22px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 2px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#a6b1ff,#6478e7);color:#09101d;font-weight:900;font-size:20px;box-shadow:0 6px 28px #5368df44}
+h1{font-size:18px;margin:0;font-weight:800}
+.sub{font-size:12px;color:var(--muted)}
+.status{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #57c99b1c}
+.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:260px;flex:1}
+label{color:var(--muted);font-size:12px}
+select,textarea,button{font:inherit}
+select{appearance:none;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 13px;min-height:44px;width:100%;outline:none}
+select:focus,textarea:focus{border-color:var(--accent2)}
+button{border:0;border-radius:11px;padding:10px 16px;cursor:pointer;transition:.15s;min-height:42px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--accent);color:#101625;font-weight:800}
+.primary:hover:not(:disabled){background:#b4bdff}
+.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.ghost:hover{border-color:#5b6d91}
+.chat{flex:1;min-height:400px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.chathead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
+.messages{padding:22px;display:flex;flex-direction:column;gap:18px;overflow:auto;min-height:330px;max-height:calc(100vh - 360px)}
+.empty{margin:auto;text-align:center;max-width:520px;padding:46px 18px;color:var(--muted)}
+.empty strong{display:block;color:var(--text);font-size:19px;margin-bottom:8px}
+.message{max-width:88%;display:flex;flex-direction:column;gap:6px}
+.message.user{align-self:flex-start;direction:rtl}
+.message.assistant{align-self:flex-end;direction:rtl}
+.meta{color:var(--muted);font-size:11px}
+.bubble{white-space:pre-wrap;overflow-wrap:anywhere;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);min-width:100px}
+.user .bubble{background:#202b48;border-color:#394b75}
+.assistant .bubble{direction:auto}
+.activity{font-size:12px;color:var(--muted);padding:6px 12px;border:1px dashed #29364a;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.composer{padding:14px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:end}
+textarea{resize:vertical;min-height:68px;max-height:190px;flex:1;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
+.footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;padding:0 4px}
+.notice{font-size:12px;color:var(--muted);padding:0 4px}
+kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1px 5px;border-radius:5px}
+@media(max-width:640px){.shell{padding:12px}.top{align-items:flex-start}.toolbar{align-items:stretch}.field{min-width:100%}.messages{padding:14px;max-height:calc(100vh - 400px)}.message{max-width:100%}.composer{flex-direction:column}.composer button{width:100%}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div><h1>محیط کار Codex</h1><div class="sub">RamonTale-Clips · Codespaces</div></div>
+    </div>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">در حال بررسی اتصال…</span></div>
+  </header>
+
+  <section class="toolbar">
+    <div class="field">
+      <label for="model">انتخاب مدل و کلید Xingchi</label>
+      <select id="model"><option value="">در حال دریافت فهرست مدل‌ها…</option></select>
+    </div>
+    <button class="ghost" id="newChat">گفتگوی جدید</button>
+    <button class="ghost" id="refresh">تازه‌سازی مدل‌ها</button>
+  </section>
+
+  <main class="chat">
+    <div class="chathead"><span>گفتگو با Codex</span><span id="threadLabel">گفتگوی تازه</span></div>
+    <div class="messages" id="messages">
+      <div class="empty" id="empty">
+        <strong>روی پروژه‌ات کار کن.</strong>
+        درخواستت را بنویس. Codex فایل‌های همین مخزن را می‌خواند، کد می‌نویسد و تغییرات را اعمال می‌کند.
+      </div>
+    </div>
+    <div class="composer">
+      <textarea id="prompt" placeholder="مثلاً: ساختار پروژه را بررسی کن و مشکلات نصب را اصلاح کن…" rows="2"></textarea>
+      <button class="primary" id="send">ارسال به Codex</button>
+    </div>
+  </main>
+
+  <div class="notice">کلیدهای API در اختیار فرمان‌های Codex قرار نمی‌گیرند. پورت این محیط باید در Codespaces روی حالت Private باقی بماند.</div>
+  <footer class="footer">
+    <span>Codex CLI · انتخاب مدل از هر دو کلید Xingchi</span>
+    <span>میانبر ارسال: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var el = function (id) { return document.getElementById(id); };
+  var modelSelect = el("model");
+  var messagesEl = el("messages");
+  var promptEl = el("prompt");
+  var sendBtn = el("send");
+  var threadId = localStorage.getItem("codex-workbench-thread") || "";
+  var running = false;
+  var currentAssistant = null;
+  var activityNode = null;
+  var models = [];
+
+  function setStatus(text, ok) {
+    el("statusText").textContent = text;
+    el("statusDot").style.background = ok ? "var(--green)" : "var(--red)";
+    el("statusDot").style.boxShadow = ok ? "0 0 0 4px #57c99b1c" : "0 0 0 4px #ff7f871c";
+  }
+
+  function addMessage(role, text, label) {
+    var empty = el("empty");
+    if (empty) empty.remove();
+    var wrapper = document.createElement("div");
+    wrapper.className = "message " + role;
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = label || (role === "user" ? "شما" : "Codex");
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text || "";
+    wrapper.appendChild(meta);
+    wrapper.appendChild(bubble);
+    messagesEl.appendChild(wrapper);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return bubble;
+  }
+
+  function addActivity(text) {
+    if (!activityNode) {
+      activityNode = document.createElement("div");
+      activityNode.className = "activity";
+      messagesEl.appendChild(activityNode);
+    }
+    activityNode.textContent = text;
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function appendAssistant(text) {
+    if (!text) return;
+    if (!currentAssistant) currentAssistant = addMessage("assistant", "", "Codex");
+    currentAssistant.textContent += (currentAssistant.textContent ? "\n\n" : "") + text;
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function setBusy(value) {
+    running = value;
+    sendBtn.disabled = value || !models.length;
+    sendBtn.textContent = value ? "در حال اجرا…" : "ارسال به Codex";
+    modelSelect.disabled = value;
+    el("refresh").disabled = value;
+    el("newChat").disabled = value;
+  }
+
+  async function refreshModels() {
+    setStatus("در حال دریافت فهرست مدل‌ها…", true);
+    try {
+      var responses = await Promise.all([
+        fetch("/api/health", { cache: "no-store" }),
+        fetch("/api/models", { cache: "no-store" })
+      ]);
+      if (!responses[0].ok || !responses[1].ok) throw new Error("server");
+      var health = await responses[0].json();
+      var data = await responses[1].json();
+      models = data.models || [];
+      modelSelect.replaceChildren();
+
+      var groups = [
+        { key: "Key 1", label: "Xingchi — کلید اول" },
+        { key: "Key 2", label: "Xingchi — کلید دوم" }
+      ];
+      groups.forEach(function (group) {
+        var entries = models.filter(function (m) { return m.keyLabel === group.key; });
+        if (!entries.length) return;
+        var optgroup = document.createElement("optgroup");
+        optgroup.label = group.label;
+        entries.forEach(function (model) {
+          var option = document.createElement("option");
+          option.value = model.slug;
+          option.textContent = model.name;
+          optgroup.appendChild(option);
+        });
+        modelSelect.appendChild(optgroup);
+      });
+
+      if (!models.length) {
+        var option = document.createElement("option");
+        option.value = "";
+        option.textContent = "مدلی پیدا نشد؛ کلیدهای Codespaces را بررسی کن";
+        modelSelect.appendChild(option);
+        setStatus("هیچ مدلی از Xingchi دریافت نشد", false);
+      } else {
+        var saved = localStorage.getItem("codex-workbench-model");
+        if (saved && models.some(function (m) { return m.slug === saved; })) {
+          modelSelect.value = saved;
+        } else {
+          var preferred = models.find(function (m) {
+            return m.modelId === "gpt-6.1-sol" && m.keyLabel === "Key 1";
+          });
+          if (preferred) modelSelect.value = preferred.slug;
+        }
+        setStatus(models.length + " مدل آماده است", true);
+      }
+      sendBtn.disabled = !models.length || running;
+      if (health.busy) setStatus("Codex در حال اجراست", true);
+    } catch (error) {
+      setStatus("اتصال به محیط Codex برقرار نشد", false);
+    }
+  }
+
+  function handleEvent(evt) {
+    if (evt.type === "thread.started" && evt.thread_id) {
+      threadId = evt.thread_id;
+      localStorage.setItem("codex-workbench-thread", threadId);
+      el("threadLabel").textContent = "گفتگوی ذخیره‌شده";
+    }
+
+    if (evt.type === "item.completed" && evt.item) {
+      var item = evt.item;
+      if (item.type === "agent_message" && typeof item.text === "string") {
+        appendAssistant(item.text);
+        activityNode = null;
+      } else if (item.type === "command_execution") {
+        var summary = "دستور اجرا شد: " + (item.command || "دستور ترمینال");
+        if (item.aggregated_output) summary += "\n" + item.aggregated_output;
+        addActivity(summary);
+      } else if (item.type === "file_change") {
+        addActivity("تغییر فایل‌ها اعمال شد.");
+      }
+    }
+
+    if (evt.type === "item.started" && evt.item) {
+      if (evt.item.type === "command_execution") addActivity("در حال اجرای دستور در محیط پروژه…");
+      if (evt.item.type === "file_change") addActivity("در حال تغییر فایل‌های پروژه…");
+    }
+
+    if (evt.type === "turn.started") setStatus("Codex در حال کار است…", true);
+    if (evt.type === "turn.failed") {
+      appendAssistant("اجرای این مرحله با خطا متوقف شد.");
+      setStatus("اجرای درخواست ناموفق بود", false);
+    }
+    if (evt.type === "codex.error") {
+      appendAssistant(evt.message || "اجرای Codex شروع نشد.");
+      setStatus("خطا در اجرای Codex", false);
+    }
+    if (evt.type === "codex.output" && evt.text) appendAssistant(evt.text);
+    if (evt.type === "codex.process_exit" && evt.exit_code !== 0) {
+      appendAssistant("فرایند Codex با کد " + evt.exit_code + " پایان یافت.");
+      setStatus("Codex با خطا متوقف شد", false);
+    }
+    if (evt.type === "turn.completed") setStatus("پاسخ کامل شد", true);
+  }
+
+  async function sendMessage() {
+    if (running) return;
+    var message = promptEl.value.trim();
+    var model = modelSelect.value;
+    if (!message || !model) return;
+
+    var selected = modelSelect.selectedOptions[0];
+    addMessage("user", message, "شما · " + (selected ? selected.textContent : model));
+    promptEl.value = "";
+    currentAssistant = addMessage("assistant", "", "Codex");
+    activityNode = null;
+    setBusy(true);
+    setStatus("در حال ارسال درخواست…", true);
+
+    try {
+      var response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ message: message, model: model, threadId: threadId })
+      });
+      if (!response.ok) {
+        var errorData = await response.json().catch(function () { return {}; });
+        throw new Error(errorData.error || "خطای سرور");
+      }
+
+      var reader = response.body.getReader();
+      var decoder = new TextDecoder();
+      var buffer = "";
+      while (true) {
+        var result = await reader.read();
+        if (result.done) break;
+        buffer += decoder.decode(result.value, { stream: true });
+        var frames = buffer.split("\n\n");
+        buffer = frames.pop() || "";
+        frames.forEach(function (frame) {
+          var line = frame.split("\n").find(function (x) { return x.indexOf("data: ") === 0; });
+          if (!line) return;
+          try { handleEvent(JSON.parse(line.slice(6))); } catch (error) {}
+        });
+      }
+      if (!currentAssistant || !currentAssistant.textContent.trim()) {
+        appendAssistant("Codex گفتگو را پایان داد.");
+      }
+    } catch (error) {
+      appendAssistant(error.message || "خطا در اتصال");
+      setStatus("خطا در اجرای درخواست", false);
+    } finally {
+      currentAssistant = null;
+      activityNode = null;
+      setBusy(false);
+      await refreshModels();
+    }
+  }
+
+  sendBtn.addEventListener("click", sendMessage);
+  promptEl.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+
+  el("refresh").addEventListener("click", refreshModels);
+  el("newChat").addEventListener("click", function () {
+    threadId = "";
+    localStorage.removeItem("codex-workbench-thread");
+    messagesEl.replaceChildren();
+    var empty = document.createElement("div");
+    empty.className = "empty";
+    empty.id = "empty";
+    var strong = document.createElement("strong");
+    strong.textContent = "گفتگوی تازه";
+    empty.appendChild(strong);
+    empty.appendChild(document.createTextNode("موضوع بعدی را بنویس."));
+    messagesEl.appendChild(empty);
+    el("threadLabel").textContent = "گفتگوی تازه";
+  });
+  modelSelect.addEventListener("change", function () {
+    localStorage.setItem("codex-workbench-model", modelSelect.value);
+  });
+
+  refreshModels();
+})();
+</script>
+</body>
+</html>

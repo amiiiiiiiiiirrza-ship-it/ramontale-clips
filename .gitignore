@@ -17,3 +17,11 @@ RamonTale-Clips/
 
 # Temporary and editor files
 .DS_Store
+
+# Codex and generated local configuration
+.codex/
+opencode.json
+opencode.json.backup
+opencode.json.tmp
+.work/
+.workbench-uploads/

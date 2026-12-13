@@ -35,6 +35,18 @@
 
 ---
 
+## 🖥️ رابط گرافیکی در GitHub Codespaces
+
+برای استفاده از Codex در رابط VS Code مرورگر و انتخاب مدل از هر دو کلید Xingchi، راهنمای [`CODEX_SETUP.fa.md`](./CODEX_SETUP.fa.md) را دنبال کنید.
+
+---
+
+## 🖥️ رابط گرافیکی Codex در GitHub Codespaces
+
+برای اجرای Codex در نوار کناری VS Code و انتخاب مدل‌ها از هر دو کلید Xingchi، راهنمای [CODEX_SETUP.fa.md](./CODEX_SETUP.fa.md) را دنبال کنید.
+
+---
+
 ## 📦 نصب و راه‌اندازی
 
 ### روش ۱: نصب به‌عنوان اکستنشن Gemini CLI (پیشنهادی)

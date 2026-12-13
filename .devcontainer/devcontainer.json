@@ -1,0 +1,22 @@
+{
+  "name": "RamonTale-Clips — Codex Workbench",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24",
+      "installYarn": false,
+      "installPnpm": false
+    }
+  },
+  "remoteUser": "vscode",
+  "postCreateCommand": "sudo useradd --system --no-create-home --shell /usr/sbin/nologin xingchi-proxy 2>/dev/null || true; sudo npm install --global @openai/codex",
+  "postStartCommand": "node scripts/codex-router-start.mjs",
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": {
+      "label": "Codex Workbench",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  }
+}
