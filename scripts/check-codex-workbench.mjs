@@ -67,5 +67,13 @@ if (!workbenchServer.includes("delete childEnv.XINGCHI_API_KEY") ||
     !workbenchServer.includes("delete childEnv.XINGCHI_API_KEY_2")) {
   throw new Error("Codex subprocess must not inherit Xingchi API keys.");
 }
+if (!workbenchServer.includes('url.pathname === "/api/audit"') ||
+    !workbenchServer.includes("function runModelProbe(model)") ||
+    !workbenchServer.includes("Never wipe a whole key group")) {
+  throw new Error("The Workbench must provide an end-to-end model audit with a key-group safety guard.");
+}
+if (!html.includes('id="audit"') || !inlineScripts[0][1].includes("async function auditModels()")) {
+  throw new Error("The browser Workbench must expose the model audit control.");
+}
 console.log("OK router and credential-isolation checks.");
 console.log("Codespaces preflight passed. No API credentials were read.");
