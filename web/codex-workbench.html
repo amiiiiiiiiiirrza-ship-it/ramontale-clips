@@ -66,6 +66,7 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
     </div>
     <button class="ghost" id="newChat">گفتگوی جدید</button>
     <button class="ghost" id="refresh">تازه‌سازی مدل‌ها</button>
+    <button class="ghost" id="audit">بررسی و حذف مدل‌های ناسازگار</button>
   </section>
 
   <main class="chat">
@@ -151,6 +152,7 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
     modelSelect.disabled = value;
     el("refresh").disabled = value;
     el("newChat").disabled = value;
+    el("audit").disabled = value || !models.length;
   }
 
   async function refreshModels() {
@@ -209,8 +211,92 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
         }
       }
       sendBtn.disabled = !models.length || !health.routerReady || running;
+      el("audit").disabled = !models.length || !health.routerReady || running;
     } catch (error) {
       setStatus("اتصال به محیط Codex برقرار نشد", false);
+    }
+  }
+
+
+  async function auditModels() {
+    if (running || !models.length) return;
+    running = true;
+    sendBtn.disabled = true;
+    modelSelect.disabled = true;
+    el("refresh").disabled = true;
+    el("newChat").disabled = true;
+    el("audit").disabled = true;
+    setStatus("در حال آزمون واقعی مدل‌ها با Codex…", true);
+
+    var finalSummary = null;
+    try {
+      var response = await fetch("/api/audit", { method: "POST" });
+      if (!response.ok) {
+        var errorData = await response.json().catch(function () { return {}; });
+        throw new Error(errorData.error || "آزمون مدل‌ها شروع نشد.");
+      }
+
+      var reader = response.body.getReader();
+      var decoder = new TextDecoder();
+      var buffer = "";
+      while (true) {
+        var part = await reader.read();
+        if (part.done) break;
+        buffer += decoder.decode(part.value, { stream: true });
+        var frames = buffer.split("\\n\\n");
+        buffer = frames.pop() || "";
+        frames.forEach(function (frame) {
+          var line = frame.split("\\n").find(function (x) { return x.indexOf("data: ") === 0; });
+          if (!line) return;
+          try {
+            var event = JSON.parse(line.slice(6));
+            if (event.type === "audit.progress") {
+              var state = event.status === "passed" ? "سالم" :
+                event.status === "failed_permanent" ? "ناسازگار" : "نامشخص";
+              setStatus(event.completed + " از " + event.total + " · " + event.model + " · " + state, true);
+            } else if (event.type === "audit.completed") {
+              finalSummary = event;
+            } else if (event.type === "audit.error") {
+              throw new Error(event.message || "خطای آزمون");
+            }
+          } catch (error) {
+            if (error && error.message && error.message !== "Unexpected end of JSON input") {
+              setStatus(error.message, false);
+            }
+          }
+        });
+      }
+
+      await refreshModels();
+      if (finalSummary) {
+        var protectedText = finalSummary.protectedGroups && finalSummary.protectedGroups.length
+          ? " · بدون حذف از " + finalSummary.protectedGroups.join(" و ") + " چون هیچ مدلی در آن گروه پاسخ نداد"
+          : "";
+        setStatus(
+          "پایان بررسی: " + finalSummary.passed + " سالم · " +
+          finalSummary.removed + " حذف‌شده · " +
+          finalSummary.inconclusive + " نامشخص" + protectedText,
+          true
+        );
+      } else {
+        setStatus("اتصال بررسی قطع شد؛ وضعیت مدل‌ها را تازه‌سازی کن.", false);
+      }
+    } catch (error) {
+      setStatus(error.message || "بررسی مدل‌ها ناموفق بود.", false);
+    } finally {
+      running = false;
+      await refreshModels();
+      if (finalSummary) {
+        var protectedTextFinal = finalSummary.protectedGroups && finalSummary.protectedGroups.length
+          ? " · گروه‌های محافظت‌شده: " + finalSummary.protectedGroups.join("، ")
+          : "";
+        setStatus(
+          "بررسی تمام شد: " + finalSummary.passed + " سالم، " +
+          finalSummary.removed + " حذف، " + finalSummary.inconclusive +
+          " نامشخص" + protectedTextFinal,
+          true
+        );
+      }
     }
   }
 
@@ -320,6 +406,7 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--panel2);padding:1
   });
 
   el("refresh").addEventListener("click", refreshModels);
+  el("audit").addEventListener("click", auditModels);
   el("newChat").addEventListener("click", function () {
     threadId = "";
     localStorage.removeItem("codex-workbench-thread");
