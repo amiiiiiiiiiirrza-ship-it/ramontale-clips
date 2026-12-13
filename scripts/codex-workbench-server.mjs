@@ -90,11 +90,25 @@ const server = createServer(async (req, res) => {
 
   if (req.method === "GET" && url.pathname === "/api/health") {
     const registry = readRegistry();
+    let routerReady = false;
+    let configuredKeys = 0;
+    try {
+      const routerResponse = await fetch("http://127.0.0.1:48721/health", {
+        signal: AbortSignal.timeout(900)
+      });
+      if (routerResponse.ok) {
+        const routerHealth = await routerResponse.json();
+        routerReady = routerHealth.service === "codex-xingchi-router";
+        configuredKeys = Number.isInteger(routerHealth.configuredKeys) ? routerHealth.configuredKeys : 0;
+      }
+    } catch {}
     json(res, 200, {
       service: "codex-workbench",
-      ok: registry.models.length > 0,
+      ok: registry.models.length > 0 && routerReady,
       provider: "Xingchi",
       models: registry.models.length,
+      configuredKeys,
+      routerReady,
       busy: Boolean(activeChild)
     });
     return;
